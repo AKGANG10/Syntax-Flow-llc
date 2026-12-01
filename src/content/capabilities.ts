@@ -110,8 +110,8 @@ export const talentCapabilities: Capability[] = [
     ],
   },
   {
-    id: "staffing",
-    title: "IT Staffing",
+    id: "specialists",
+    title: "Technical Specialists",
     summary: "Specialists who can contribute from the first sprint.",
     items: [
       "Software, full stack, backend, frontend and mobile engineers",
@@ -217,7 +217,7 @@ export const solutions: Solution[] = [
   {
     id: "talent",
     title: "Talent Solutions",
-    summary: "Technical recruiting, IT staffing and complete teams for roles that are hard to fill well.",
+    summary: "Technical recruiting and complete teams for roles that are hard to fill well.",
     details: ["Technical and executive recruiting", "Contract, contract-to-hire and direct hire", "Dedicated engineering teams", "Workforce planning"],
     viz: "talent",
     href: "/solutions/talent",

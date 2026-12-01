@@ -19,7 +19,7 @@ import type { MediaKey } from "@/content/media";
 import { company, formattedAddress } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Syntax Flow | IT Services, IT Consulting and IT Recruitment" },
+  title: { absolute: "Syntax Flow | IT Services and IT Consulting" },
   alternates: { canonical: "/" },
 };
 
@@ -60,7 +60,7 @@ export default function HomePage() {
               Technology. Talent. <span className="text-flow-700">Transformation.</span>
             </p>
             <p className="fade-up t-lead mt-5 max-w-xl text-ink-600" style={{ ["--d" as string]: "640ms" }}>
-              An IT services and IT consulting company and a US IT recruitment firm. We help ambitious organizations build, modernize and scale with intelligent technology and exceptional technical talent.
+              An IT services and IT consulting company. We help ambitious organizations build, modernize and scale with intelligent technology and exceptional technical talent.
             </p>
             <div className="fade-up mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "760ms" }}>
               <Magnetic>
@@ -95,7 +95,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* WHAT WE DO: IT services, IT consulting, IT recruitment */}
+      {/* WHAT WE DO: IT services, IT consulting, talent solutions */}
       <ServicePillars
         id="home-what"
         tone="white"
@@ -124,7 +124,7 @@ export default function HomePage() {
         <div aria-hidden="true" className="bg-grid mask-fade-y pointer-events-none absolute inset-0 opacity-60" />
         <Container className="relative">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading id="home-solutions" eyebrow="Solutions" title="Eight capabilities. One connected partner." lead="Open any card to see what is inside. Each one can be delivered by our engineers, staffed by our recruiters, or both." />
+            <SectionHeading id="home-solutions" eyebrow="Solutions" title="Eight capabilities. One connected partner." lead="Open any card to see what is inside. Each one can be delivered by our engineers, by specialists our recruiters find, or both." />
             <div className="shrink-0">
               <TextLink href="/solutions">All solutions</TextLink>
             </div>

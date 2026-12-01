@@ -5,8 +5,9 @@ import { ArrowIcon, Container, Eyebrow, cx } from "./ui";
 
 /**
  * Says plainly what kind of company Syntax Flow is: an IT services and IT
- * consulting company and a US IT recruitment firm (owner direction,
- * 2026-11-18). Used on the home and solutions pages.
+ * consulting company, with talent solutions as one of its services (owner
+ * direction, 2026-12-02: no "staffing" or "recruitment firm" wording).
+ * Used on the home and solutions pages.
  */
 const pillars = [
   {
@@ -26,12 +27,11 @@ const pillars = [
     pillar: "both" as const,
   },
   {
-    name: "IT Recruitment",
-    tag: "USA",
-    lead: "Technical recruiting and IT staffing for US organizations.",
+    name: "Talent Solutions",
+    lead: "Technical recruiting and dedicated teams for the work we deliver and the teams you run.",
     items: ["Contract and contract-to-hire", "Direct hire and executive search", "Dedicated engineering teams", "Cloud, data, AI and security specialists", "Technical workforce planning"],
     href: "/solutions/talent",
-    cta: "Explore IT recruitment",
+    cta: "Explore talent solutions",
     pillar: "talent" as const,
   },
 ];
@@ -55,7 +55,7 @@ export function ServicePillars({
         <div className="max-w-3xl">
           <Eyebrow>What we do</Eyebrow>
           <H id={id} className="t-h2 mt-4 text-ink-950">
-            An IT services, IT consulting and US IT recruitment company.
+            An IT services and IT consulting company.
           </H>
           <p className="t-lead mt-5 text-ink-600">One partner for the systems you need and the technical people who build and run them, headquartered in Dallas, Texas.</p>
         </div>
@@ -70,7 +70,6 @@ export function ServicePillars({
               >
                 <span className="flex items-center gap-3">
                   <PillarNode pillar={p.pillar} className="size-5" />
-                  {p.tag && <span className="rounded-full bg-ink-950 px-2.5 py-0.5 font-mono text-[0.65rem] tracking-[0.14em] text-white">{p.tag}</span>}
                 </span>
                 <span className="mt-6 text-[1.9rem] leading-none font-extrabold tracking-[-0.04em] text-ink-950">{p.name}</span>
                 <span className="mt-3 leading-relaxed text-ink-600">{p.lead}</span>

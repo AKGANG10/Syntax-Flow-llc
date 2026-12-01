@@ -65,4 +65,4 @@ The "AI platform" example (Home) and "Modernizing an existing platform" example 
 
 ## Positioning
 
-- Confirmed by the owner (2026-11-18): Syntax Flow is an IT services and IT consulting company and a US IT recruitment firm. Home, Solutions, metadata and structured data say so plainly.
+- Owner direction (2026-12-02, replaces 2026-11-18): Syntax Flow is an **IT services and IT consulting company**. Technical recruiting stays as one service, "Talent Solutions". Do not use "IT staffing", "staffing agency" or "recruitment firm" anywhere.

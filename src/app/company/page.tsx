@@ -41,7 +41,7 @@ export default function CompanyPage() {
               id="company-about"
               eyebrow="About"
               title="A strategic technology and talent partner."
-              lead="We are not a traditional staffing agency, and not a generic outsourcing firm. Clients come to us with a business or technology challenge and receive consulting, a technology solution, skilled technical talent, a dedicated team, or the combination their situation needs."
+              lead="We are an IT services and IT consulting company, not a generic outsourcing firm. Clients come to us with a business or technology challenge and receive consulting, a technology solution, skilled technical talent, a dedicated team, or the combination their situation needs."
             />
             <p className="mt-6 leading-relaxed text-ink-600">
               Our name says what we do. Many strands of technology and people, converging where the work happens and moving forward together.

@@ -7,9 +7,9 @@ import { ButtonLink, Container, CtaBand, Eyebrow, PageHero, Section, SectionHead
 import { talentCapabilities } from "@/content/capabilities";
 
 export const metadata: Metadata = {
-  title: "US IT Recruitment and IT Staffing",
+  title: "Talent Solutions: Technical Recruiting and Dedicated Teams",
   description:
-    "Technical recruiting, IT staffing, contract and direct hire, dedicated engineering teams and workforce solutions from Syntax Flow.",
+    "Technical recruiting, contract and direct hire, dedicated engineering teams and workforce planning from Syntax Flow, an IT services and IT consulting company.",
   alternates: { canonical: "/solutions/talent" },
 };
 
@@ -34,9 +34,9 @@ export default function TalentPage() {
   return (
     <>
       <PageHero
-        eyebrow="IT Recruitment · USA"
+        eyebrow="Talent Solutions"
         title="Find the people who can build it."
-        lead="A US IT recruitment and staffing partner. We help organizations find, deploy and manage the technical people they need, from a single specialist to a complete team."
+        lead="Part of our IT services and IT consulting. We help organizations find, onboard and support the technical people they need, from a single specialist to a complete team."
         motifSeed={23}
       >
         <ButtonLink href="/contact?need=talent">Find Talent</ButtonLink>
@@ -133,7 +133,7 @@ export default function TalentPage() {
         tab="talent"
         eyebrow="Talent intelligence"
         title="See the talent picture clearly."
-        lead="Available talent, skills coverage, pipeline, locations and experience in one view: how data supports US IT recruitment and staffing decisions."
+        lead="Available talent, skills coverage, pipeline, locations and experience in one view: how data supports technical hiring decisions."
       />
 
       <Section aria-labelledby="talent-candidates">

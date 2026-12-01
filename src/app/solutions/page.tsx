@@ -17,8 +17,8 @@ export default function SolutionsPage() {
     <>
       <PageHero
         eyebrow="Solutions"
-        title="Everything it takes to build, staff and scale."
-        lead="IT services, IT consulting and US IT recruitment: eight capabilities, delivered separately or as one engagement."
+        title="Everything it takes to build, run and scale."
+        lead="IT services and IT consulting, with talent solutions: eight capabilities, delivered separately or as one engagement."
         motifSeed={13}
       >
         <ButtonLink href="/contact">Start a Conversation</ButtonLink>

@@ -11,9 +11,9 @@ export const company = {
   shortName: "Syntax Flow",
   tagline: "Technology × Talent",
   /** Plain category words: say what kind of company this is (see docs/CONTENT_INVENTORY.md). */
-  category: "IT Services · IT Consulting · IT Recruitment",
+  category: "IT Services · IT Consulting",
   description:
-    "Syntax Flow is an IT services and IT consulting company and a US IT recruitment firm, headquartered in Dallas, Texas. We help organizations build, modernize and scale with intelligent technology and exceptional technical talent.",
+    "Syntax Flow is an IT services and IT consulting company headquartered in Dallas, Texas. We help organizations build, modernize and scale with intelligent technology and exceptional technical talent.",
   email: "hr@syntaxflowllc.com",
   phone: { display: "+1 (409) 225-7834", href: "tel:+14092257834", e164: "+14092257834" },
   address: {
@@ -42,9 +42,9 @@ export const mainNav: NavGroup[] = [
   {
     label: "Solutions",
     children: [
-      { label: "All solutions", href: "/solutions", description: "IT services, IT consulting and IT recruitment." },
+      { label: "All solutions", href: "/solutions", description: "IT services, IT consulting and talent solutions." },
       { label: "Technology", href: "/solutions/technology", description: "IT services: AI, software, cloud, data and security." },
-      { label: "Talent", href: "/solutions/talent", description: "US IT recruitment, IT staffing and dedicated teams." },
+      { label: "Talent", href: "/solutions/talent", description: "Talent solutions: technical recruiting and dedicated teams." },
       { label: "Transformation", href: "/solutions/transformation", description: "IT consulting: technology and talent in one plan." },
     ],
   },
