@@ -4,26 +4,26 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cx } from "./ui";
 
 /*
- * Recurring visual concept from the brief: TECHNOLOGY -> TALENT -> OUTCOMES.
- * Visual vocabulary follows the logo: filled blue nodes for systems, open
- * rings for people, and strands connecting them.
+ * TECHNOLOGY -> PRACTICES -> OUTCOMES: what each technology takes from us
+ * and what it drives. Visual vocabulary follows the logo: filled blue nodes
+ * for systems, open rings for practices, and strands connecting them.
  */
 
 const technology = ["AI", "Cloud", "Software", "Data", "Security", "Automation"] as const;
-const talent = ["Engineers", "Architects", "Developers", "Data Specialists", "Cybersecurity Professionals", "Cloud Experts", "Recruiters"] as const;
+const practices = ["Strategy", "Architecture", "Engineering", "Data engineering", "Integration", "Security review", "Cloud operations"] as const;
 const outcomes = ["Innovation", "Efficiency", "Growth", "Scale", "Transformation"] as const;
 
 type Tech = (typeof technology)[number];
-type Person = (typeof talent)[number];
+type Practice = (typeof practices)[number];
 type Outcome = (typeof outcomes)[number];
 
-const map: Record<Tech, { people: Person[]; outcomes: Outcome[] }> = {
-  AI: { people: ["Architects", "Engineers", "Data Specialists", "Recruiters"], outcomes: ["Innovation", "Efficiency", "Transformation"] },
-  Cloud: { people: ["Cloud Experts", "Architects", "Engineers", "Recruiters"], outcomes: ["Scale", "Efficiency"] },
-  Software: { people: ["Developers", "Engineers", "Architects", "Recruiters"], outcomes: ["Growth", "Innovation"] },
-  Data: { people: ["Data Specialists", "Engineers", "Recruiters"], outcomes: ["Efficiency", "Growth"] },
-  Security: { people: ["Cybersecurity Professionals", "Architects", "Recruiters"], outcomes: ["Scale", "Transformation"] },
-  Automation: { people: ["Developers", "Engineers", "Recruiters"], outcomes: ["Efficiency", "Scale"] },
+const map: Record<Tech, { practices: Practice[]; outcomes: Outcome[] }> = {
+  AI: { practices: ["Strategy", "Architecture", "Data engineering", "Engineering"], outcomes: ["Innovation", "Efficiency", "Transformation"] },
+  Cloud: { practices: ["Architecture", "Engineering", "Security review", "Cloud operations"], outcomes: ["Scale", "Efficiency"] },
+  Software: { practices: ["Architecture", "Engineering", "Integration"], outcomes: ["Growth", "Innovation"] },
+  Data: { practices: ["Strategy", "Data engineering", "Integration"], outcomes: ["Efficiency", "Growth"] },
+  Security: { practices: ["Architecture", "Security review", "Cloud operations"], outcomes: ["Scale", "Transformation"] },
+  Automation: { practices: ["Strategy", "Engineering", "Integration"], outcomes: ["Efficiency", "Scale"] },
 };
 
 type Point = { x: number; y: number };
@@ -64,10 +64,9 @@ export function EcosystemMap() {
   const links = useMemo(() => {
     const all: { from: string; to: string; on: boolean }[] = [];
     for (const t of technology) {
-      for (const p of map[t].people) all.push({ from: `t:${t}`, to: `p:${p}`, on: t === active });
+      for (const p of map[t].practices) all.push({ from: `t:${t}`, to: `p:${p}`, on: t === active });
     }
-    const people = map[active].people;
-    for (const p of people) for (const o of map[active].outcomes) all.push({ from: `p:${p}`, to: `o:${o}`, on: true });
+    for (const p of map[active].practices) for (const o of map[active].outcomes) all.push({ from: `p:${p}`, to: `o:${o}`, on: true });
     return all;
   }, [active]);
 
@@ -76,7 +75,7 @@ export function EcosystemMap() {
     return `M${a.x} ${a.y} C${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`;
   };
 
-  const activePeople = map[active].people;
+  const activePractices = map[active].practices;
   const activeOutcomes = map[active].outcomes;
 
   return (
@@ -134,10 +133,10 @@ export function EcosystemMap() {
         </div>
 
         <div className="relative">
-          <p className="t-label text-flow-300">Talent</p>
-          <ul className="mt-5 flex flex-wrap gap-2.5 md:flex-col md:items-start" aria-label="Talent">
-            {talent.map((p) => {
-              const on = activePeople.includes(p);
+          <p className="t-label text-flow-300">Practices</p>
+          <ul className="mt-5 flex flex-wrap gap-2.5 md:flex-col md:items-start" aria-label="Practices">
+            {practices.map((p) => {
+              const on = activePractices.includes(p);
               return (
                 <li key={p}>
                   <span
@@ -181,7 +180,7 @@ export function EcosystemMap() {
       </div>
 
       <p className="mt-10 max-w-3xl text-ink-300" aria-live="polite">
-        <span className="font-semibold text-white">{active}</span> needs {list(activePeople.map((p) => p.toLowerCase()))}, and drives{" "}
+        <span className="font-semibold text-white">{active}</span> takes {list(activePractices.map((p) => p.toLowerCase()))}, and drives{" "}
         {list(activeOutcomes.map((o) => o.toLowerCase()))}.
       </p>
     </div>

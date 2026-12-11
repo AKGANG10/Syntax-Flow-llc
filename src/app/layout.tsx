@@ -50,7 +50,7 @@ const organizationJsonLd = {
   logo: `${siteUrl}/brand/syntax-flow-logo.png`,
   description: company.description,
   areaServed: { "@type": "Country", name: "United States" },
-  knowsAbout: ["IT services", "IT consulting", "Technical recruiting", "Software engineering", "Cloud and DevOps", "Data and analytics", "Artificial intelligence", "Cybersecurity"],
+  knowsAbout: ["IT services", "IT consulting", "Software engineering", "Cloud and DevOps", "Data and analytics", "Artificial intelligence", "Cybersecurity"],
   email: company.email,
   telephone: company.phone.e164,
   address: {

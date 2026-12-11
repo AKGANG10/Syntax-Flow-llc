@@ -2,7 +2,7 @@
  * Hero 3D scene: the Syntax Flow "flow core" (motion level L5).
  *
  * Narrative: fine blue strands (technology) and bold navy strands carrying
- * open ring nodes (talent) converge into a glass core holding a blue disk in
+ * open ring nodes (the lead strands) converge into a glass core holding a blue disk in
  * a navy ring (the "o" of the Flow wordmark), then leave as one rising
  * ribbon (transformation). Cyan pulses travel the strands (data).
  *
@@ -188,9 +188,9 @@ export async function createFlowCore(canvas: HTMLCanvasElement | OffscreenCanvas
   }
   await breathe();
 
-  /* Talent: a few bold strands carrying ring nodes (people). */
-  const TALENT = 6;
-  const talentCurves: { curve: CatmullRomCurve3; seed: number }[] = [];
+  /* Lead strands: a few bold strands carrying ring nodes. */
+  const LEADS = 6;
+  const leadCurves: { curve: CatmullRomCurve3; seed: number }[] = [];
   const tubeMat = track(
     new ShaderMaterial({
       transparent: true,
@@ -213,11 +213,11 @@ export async function createFlowCore(canvas: HTMLCanvasElement | OffscreenCanvas
     }),
   );
   shaderMats.push(tubeMat);
-  for (let i = 0; i < TALENT; i++) {
-    const a = (i / TALENT) * Math.PI * 2 + 0.4;
+  for (let i = 0; i < LEADS; i++) {
+    const a = (i / LEADS) * Math.PI * 2 + 0.4;
     const curve = strandCurve(Math.sin(a) * 2.6, Math.cos(a) * 1.9, 1.05);
     const seed = rand();
-    talentCurves.push({ curve, seed });
+    leadCurves.push({ curve, seed });
     const geo = track(new TubeGeometry(curve, 220, 0.016, 6, false));
     const count = geo.getAttribute("position").count;
     geo.setAttribute("aSeed", new BufferAttribute(new Float32Array(count).fill(seed), 1));
@@ -228,7 +228,7 @@ export async function createFlowCore(canvas: HTMLCanvasElement | OffscreenCanvas
   const ringMat = track(new MeshBasicMaterial({ color: INK }));
   const ringDiscGeo = track(new SphereGeometry(0.082, 20, 12));
   const ringDiscMat = track(new MeshBasicMaterial({ color: "#f6f9fb" }));
-  const rings = talentCurves.flatMap(({ curve, seed }, i) =>
+  const rings = leadCurves.flatMap(({ curve, seed }, i) =>
     [0.12 + (i % 3) * 0.05, 0.74 + (i % 2) * 0.08].map((t) => {
       const node = new Group();
       node.add(new Mesh(ringDiscGeo, ringDiscMat), new Mesh(ringGeo, ringMat));

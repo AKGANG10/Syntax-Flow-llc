@@ -15,12 +15,12 @@ test("tabs switch views with mouse and keyboard", async ({ page }) => {
   const overview = tablist.getByRole("tab", { name: "Overview" });
   await expect(overview).toHaveAttribute("aria-selected", "true");
 
-  await tablist.getByRole("tab", { name: "Talent" }).click();
-  await expect(tablist.getByRole("tab", { name: "Talent" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("table", { name: /Skill coverage by role/ })).toBeVisible();
+  await tablist.getByRole("tab", { name: "Security" }).click();
+  await expect(tablist.getByRole("tab", { name: "Security" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("table", { name: /Security control coverage by system/ })).toBeVisible();
 
   // Arrow keys move between tabs (roving focus).
-  await tablist.getByRole("tab", { name: "Talent" }).focus();
+  await tablist.getByRole("tab", { name: "Security" }).focus();
   await page.keyboard.press("ArrowRight");
   const aiTab = tablist.getByRole("tab", { name: "AI" });
   await expect(aiTab).toBeFocused();
@@ -59,7 +59,6 @@ test("home shows the pinned 3D story on desktop and module cards on phones", asy
 test("solution pages embed their matching dashboard view", async ({ page }) => {
   for (const [path, tab] of [
     ["/solutions/technology", "Technology"],
-    ["/solutions/talent", "Talent"],
     ["/solutions/transformation", "Transformation"],
   ] as const) {
     await page.goto(path);

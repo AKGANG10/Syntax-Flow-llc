@@ -221,7 +221,7 @@
   }
 }
 
-/* Journey progress line on the Technology + Talent page. Full by default. */
+/* Journey progress line on the IT consulting page. Full by default. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .journey-fill {

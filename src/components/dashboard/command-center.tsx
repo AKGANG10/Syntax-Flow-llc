@@ -11,7 +11,7 @@ import {
   pipelines,
   regions,
   services,
-  talent,
+  security,
   transformation,
   uptime,
   type Status,
@@ -33,7 +33,7 @@ import { ActivityFeed, BarChart, Counter, Donut, LineChart, NetworkGraph, Panel,
 export const tabs = [
   { id: "overview", label: "Overview" },
   { id: "technology", label: "Technology" },
-  { id: "talent", label: "Talent" },
+  { id: "security", label: "Security" },
   { id: "ai", label: "AI" },
   { id: "data", label: "Data" },
   { id: "transformation", label: "Transformation" },
@@ -45,8 +45,8 @@ const flowNodes = [
   { id: "data", label: "Data", x: 30, y: 10, kind: "tech" as const },
   { id: "ai", label: "AI", x: 30, y: 36, kind: "tech" as const },
   { id: "core", label: "Syntax Flow", x: 52, y: 23, kind: "core" as const },
-  { id: "talent", label: "Talent", x: 72, y: 10, kind: "talent" as const },
-  { id: "ops", label: "Operations", x: 72, y: 36, kind: "talent" as const },
+  { id: "sec", label: "Security", x: 72, y: 10, kind: "ring" as const },
+  { id: "ops", label: "Operations", x: 72, y: 36, kind: "ring" as const },
   { id: "x", label: "Transformation", x: 91, y: 22, kind: "core" as const },
 ];
 const flowLinks: [string, string][] = [
@@ -54,9 +54,9 @@ const flowLinks: [string, string][] = [
   ["tech", "ai"],
   ["data", "core"],
   ["ai", "core"],
-  ["core", "talent"],
+  ["core", "sec"],
   ["core", "ops"],
-  ["talent", "x"],
+  ["sec", "x"],
   ["ops", "x"],
 ];
 
@@ -92,7 +92,7 @@ function useDemoLive(live: boolean, root: RefObject<HTMLElement | null>) {
       tick,
       health: Math.round((98.4 + wobble(1) * 0.5) * 10) / 10,
       processes: overview.aiProcesses + tick * 3,
-      activeTalent: overview.activeTalent + (tick % 3),
+      checks: overview.securityChecks + tick * 2,
       systems: overview.activeSystems + (tick % 2),
       feed,
       series,
@@ -138,29 +138,29 @@ function Overview({ live }: { live: Live }) {
       <Metric label="AI activity" value={live.processes}>
         <span className="text-xs text-ink-400">processes today</span>
       </Metric>
-      <Metric label="Talent" value={live.activeTalent}>
-        <span className="text-xs text-ink-400">active consultants</span>
+      <Metric label="Security checks" value={live.checks}>
+        <span className="text-xs text-ink-400">passed today</span>
       </Metric>
       <Metric label="Active systems" value={live.systems} delta={`+${overview.activeSystemsDelta}%`}>
         <Sparkline data={live.series} className="w-20" />
       </Metric>
       <Panel title="Technology flow network" zoom="flow" className="@3xl:col-span-7">
-        <NetworkGraph nodes={flowNodes} links={flowLinks} label="Technology, data and AI flow through Syntax Flow to talent, operations and transformation" height={150} />
+        <NetworkGraph nodes={flowNodes} links={flowLinks} label="Technology, data and AI flow through Syntax Flow to security, operations and transformation" height={150} />
       </Panel>
-      <Panel title="Talent intelligence" zoom="talent" className="@3xl:col-span-5" meta={<span className="text-[0.62rem] text-ink-400">This quarter</span>}>
-        <div data-zoom="skills">
-          <p className="mb-2 text-xs text-ink-400">Skill distribution, % of active consultants</p>
-          <BarChart data={talent.skills} unit="%" label="Skill distribution, percent of active consultants (demo)" height={96} />
+      <Panel title="Security findings" zoom="security" className="@3xl:col-span-5" meta={<span className="text-[0.62rem] text-ink-400">This week</span>}>
+        <div data-zoom="findings">
+          <p className="mb-2 text-xs text-ink-400">Open findings by severity</p>
+          <BarChart data={security.findings} label="Open security findings by severity (demo)" height={96} />
         </div>
       </Panel>
       <Panel title="Transformation progress" className="@3xl:col-span-4">
         <ProgressList items={transformation.phases} label="Transformation progress by phase (demo)" />
       </Panel>
-      <Panel title="AI matching" zoom="matching" className="@3xl:col-span-4" meta={<StatusBadge status="processing" label="Matching" />}>
-        <ul className="space-y-2.5" aria-label="Top role matches (demo)">
-          {talent.matches.map((m) => (
-            <li key={m.role} className="flex items-center gap-3">
-              <span className="flex-1 truncate text-xs text-ink-100">{m.role}</span>
+      <Panel title="AI triage" zoom="triage" className="@3xl:col-span-4" meta={<StatusBadge status="processing" label="Triaging" />}>
+        <ul className="space-y-2.5" aria-label="Alerts ranked by AI confidence (demo)">
+          {security.triage.map((m) => (
+            <li key={m.item} className="flex items-center gap-3">
+              <span className="flex-1 truncate text-xs text-ink-100">{m.item}</span>
               <span className="h-1.5 w-20 overflow-hidden rounded-full bg-white/[0.08]">
                 <span className="block h-full rounded-full bg-signal-400" style={{ width: `${m.score}%` }} />
               </span>
@@ -168,7 +168,7 @@ function Overview({ live }: { live: Live }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[0.65rem] text-ink-500">Shortlists go to a recruiter for human review.</p>
+        <p className="mt-3 text-[0.65rem] text-ink-500">Suggested fixes go to an engineer for review.</p>
       </Panel>
       <Panel title="Recent activity" className="@3xl:col-span-4">
         <ActivityFeed items={live.feed} />
@@ -255,35 +255,35 @@ function Technology({ live }: { live: Live }) {
   );
 }
 
-function TalentView({ live }: { live: Live }) {
+function SecurityView() {
   return (
     <>
-      <Metric label="Available talent" value={talent.available}>
-        <span className="text-xs text-ink-400">profiles ready</span>
+      <Metric label="Security score" value={security.score} suffix="/100">
+        <StatusBadge status="healthy" />
       </Metric>
-      <Metric label="Active consultants" value={live.activeTalent}>
-        <span className="text-xs text-ink-400">on assignment</span>
+      <Metric label="Open findings" value={security.openFindings}>
+        <span className="text-xs text-ink-400">{security.findings[0].value} critical</span>
       </Metric>
-      <Metric label="Placements" value={talent.placementsQuarter}>
-        <span className="text-xs text-ink-400">this quarter</span>
+      <Metric label="Patch compliance" value={security.patchCompliance} suffix="%">
+        <span className="text-xs text-ink-400">all servers</span>
       </Metric>
-      <Metric label="Avg. time to fill" value={talent.avgDaysToFill} suffix=" days">
-        <span className="text-xs text-ink-400">all roles</span>
+      <Metric label="MFA coverage" value={security.mfaCoverage} suffix="%">
+        <span className="text-xs text-ink-400">all accounts</span>
       </Metric>
-      <Panel title="Skill matrix" className="@3xl:col-span-7">
-        <SkillMatrix rows={talent.matrixRoles} cols={talent.matrixSkills} values={talent.matrix} caption="Skill coverage by role, percent of consultants (demo)" />
+      <Panel title="Control coverage" className="@3xl:col-span-7">
+        <SkillMatrix rows={security.matrixSystems} cols={security.matrixControls} values={security.matrix} caption="Security control coverage by system, percent (demo)" rowHeader="System" />
       </Panel>
-      <Panel title="Pipeline" className="@3xl:col-span-5">
-        <ProgressList items={talent.pipeline} unit="" max={talent.pipeline[0].value} label="Candidate pipeline by stage (demo)" />
+      <Panel title="Remediation" className="@3xl:col-span-5">
+        <ProgressList items={security.remediation} unit="" max={security.remediation[0].value} label="Findings by remediation stage (demo)" />
       </Panel>
-      <Panel title="Skills distribution" className="@3xl:col-span-5">
-        <BarChart data={talent.skills} unit="%" label="Skills distribution (demo)" height={110} />
+      <Panel title="Findings by severity" className="@3xl:col-span-5">
+        <BarChart data={security.findings} label="Open findings by severity (demo)" height={110} />
       </Panel>
-      <Panel title="Locations" className="@3xl:col-span-4">
-        <ProgressList items={talent.locations} label="Consultants by location, percent (demo)" />
+      <Panel title="Exposure by area" className="@3xl:col-span-4">
+        <ProgressList items={security.exposure} label="Open findings by area, percent (demo)" />
       </Panel>
-      <Panel title="Experience" className="@3xl:col-span-3">
-        <BarChart data={talent.experience} unit="%" label="Consultants by years of experience (demo)" height={110} />
+      <Panel title="Days to fix" className="@3xl:col-span-3">
+        <BarChart data={security.daysToFix} unit="d" label="Average days to fix by severity (demo)" height={110} />
       </Panel>
     </>
   );
@@ -384,7 +384,7 @@ function TransformationView() {
       <Panel title="Transformation score" className="@3xl:col-span-4">
         <div className="flex items-center gap-4">
           <Donut value={transformation.score} label="Transformation score (demo)" sub="score" />
-          <p className="text-xs leading-relaxed text-ink-300">Weighted across architecture, delivery, adoption and team readiness.</p>
+          <p className="text-xs leading-relaxed text-ink-300">Weighted across architecture, delivery, adoption and operational readiness.</p>
         </div>
       </Panel>
       <Panel title="Phases" className="@3xl:col-span-8">
@@ -518,7 +518,7 @@ export function CommandCenter({ initialTab = "overview", className, frameless }:
             <div key={tab} className="dash-enter grid grid-cols-1 gap-3 @3xl:grid-cols-12">
               {tab === "overview" && <Overview live={data} />}
               {tab === "technology" && <Technology live={data} />}
-              {tab === "talent" && <TalentView live={data} />}
+              {tab === "security" && <SecurityView />}
               {tab === "ai" && <AIView live={data} />}
               {tab === "data" && <DataView />}
               {tab === "transformation" && <TransformationView />}

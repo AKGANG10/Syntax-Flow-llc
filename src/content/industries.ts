@@ -1,6 +1,6 @@
 /**
  * Industry focus areas (redesign brief, 2026-11-18).
- * Copy describes where technology and talent apply in each sector. It does not
+ * Copy describes where IT services and IT consulting apply in each sector. It does not
  * claim prior engagements; add verified case studies per industry when approved.
  */
 
@@ -19,7 +19,7 @@ export type Industry = {
   name: string;
   summary: string;
   technology: string[];
-  talent: string[];
+  consulting: string[];
   art: IndustryArt;
 };
 
@@ -29,7 +29,7 @@ export const industries: Industry[] = [
     name: "Financial Services",
     summary: "Secure, auditable systems for institutions where accuracy is non-negotiable.",
     technology: ["Core platform modernization", "Fraud and risk analytics", "Cloud migration with strong controls"],
-    talent: ["Platform engineers", "Data scientists", "Cloud security engineers"],
+    consulting: ["Modernization roadmaps", "Risk and controls reviews", "Cloud and security architecture"],
     art: "finance",
   },
   {
@@ -37,15 +37,15 @@ export const industries: Industry[] = [
     name: "Healthcare",
     summary: "Modernizing care and operations while protecting sensitive patient data.",
     technology: ["Patient and provider portals", "Clinical data platforms", "Security for regulated data"],
-    talent: ["Healthcare software engineers", "Integration specialists", "Security professionals"],
+    consulting: ["Data protection reviews", "Interoperability planning", "Modernization roadmaps"],
     art: "healthcare",
   },
   {
     id: "technology",
     name: "Technology",
-    summary: "Extra engineering depth for product companies moving faster than hiring allows.",
+    summary: "Engineering and architecture for product companies that need to ship faster.",
     technology: ["SaaS product engineering", "AI features in existing products", "DevOps and reliability"],
-    talent: ["Full stack engineers", "AI/ML engineers", "Dedicated product teams"],
+    consulting: ["Architecture reviews", "AI product strategy", "Reliability and cost reviews"],
     art: "technology",
   },
   {
@@ -53,7 +53,7 @@ export const industries: Industry[] = [
     name: "Retail",
     summary: "Commerce platforms and data that keep pace with customer demand.",
     technology: ["E-commerce platforms", "Inventory and order integrations", "Personalization and analytics"],
-    talent: ["Commerce engineers", "Data engineers", "QA engineers"],
+    consulting: ["Platform selection", "Data and analytics strategy", "Integration architecture"],
     art: "retail",
   },
   {
@@ -61,7 +61,7 @@ export const industries: Industry[] = [
     name: "Manufacturing",
     summary: "Connecting plant, supply chain and business systems.",
     technology: ["Operational data platforms", "Process automation", "Predictive maintenance analytics"],
-    talent: ["Integration engineers", "Data specialists", "Enterprise technology specialists"],
+    consulting: ["Systems integration planning", "Data strategy", "Automation roadmaps"],
     art: "manufacturing",
   },
   {
@@ -69,23 +69,23 @@ export const industries: Industry[] = [
     name: "Professional Services",
     summary: "Client platforms, knowledge systems and automation for firms that sell expertise.",
     technology: ["Client portals", "Document and workflow automation", "Knowledge and search systems"],
-    talent: ["Business analysts", "Automation engineers", "Project managers"],
+    consulting: ["Workflow assessments", "Knowledge platform strategy", "Technology roadmaps"],
     art: "professional",
   },
   {
     id: "government",
     name: "Government",
-    summary: "Accessible, secure digital services for the public and the people who run them.",
+    summary: "Accessible, secure digital services for the public and the agencies that run them.",
     technology: ["Accessible public services", "Legacy system modernization", "Secure cloud infrastructure"],
-    talent: ["Accessibility-minded engineers", "Security professionals", "Program managers"],
+    consulting: ["Accessibility reviews", "Modernization roadmaps", "Security architecture"],
     art: "government",
   },
   {
     id: "startups",
     name: "Startups",
-    summary: "From first architecture to first engineering hires.",
+    summary: "From first architecture to first release.",
     technology: ["MVP and product engineering", "Architecture that can scale", "AI prototypes"],
-    talent: ["Founding engineers", "Contract-to-hire specialists", "Small dedicated teams"],
+    consulting: ["Architecture and technology choices", "Build or buy decisions", "Scaling plans"],
     art: "startups",
   },
 ];

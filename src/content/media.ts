@@ -8,7 +8,7 @@
  * <PhotoFrame> renders an original procedural graphic instead, so the site
  * never ships a broken image.
  *
- * Stock imagery is illustrative: never caption it as Syntax Flow staff,
+ * Stock imagery is illustrative: never caption it as Syntax Flow employees,
  * offices or clients, or imply that the people shown endorse Syntax Flow.
  */
 
@@ -26,7 +26,6 @@ export type MediaKey =
   | "genDevelopers"
   | "genCloud"
   | "genTeam"
-  | "genCapabilities"
   | "genBanner";
 
 export type Media = {
@@ -124,7 +123,7 @@ export const media: Record<MediaKey, Media> = {
     key: "genDevelopers",
     source: "generated",
     sourceId: "sf-gen-developers",
-    alt: "Illustration: two developers reviewing code and dashboards on large monitors",
+    alt: "Illustration: two developers working through code at a workstation",
     photographer: "Syntax Flow (AI-generated, supplied by the owner)",
     page: "",
   },
@@ -132,7 +131,7 @@ export const media: Record<MediaKey, Media> = {
     key: "genCloud",
     source: "generated",
     sourceId: "sf-gen-cloud",
-    alt: "Illustration: two engineers planning a cloud architecture beside a data center",
+    alt: "Illustration: two engineers reviewing a cloud architecture beside a data center",
     photographer: "Syntax Flow (AI-generated, supplied by the owner)",
     page: "",
   },
@@ -140,15 +139,7 @@ export const media: Record<MediaKey, Media> = {
     key: "genTeam",
     source: "generated",
     sourceId: "sf-gen-team",
-    alt: "Illustration: a team around a laptop with a Discover, Design, Build, Deploy, Scale delivery flow",
-    photographer: "Syntax Flow (AI-generated, supplied by the owner)",
-    page: "",
-  },
-  genCapabilities: {
-    key: "genCapabilities",
-    source: "generated",
-    sourceId: "sf-gen-capabilities",
-    alt: "Illustration: panels for technology solutions, talent intelligence, AI and automation, digital transformation, and cloud and infrastructure",
+    alt: "Illustration: a team around a laptop beside a Discover, Design, Build, Deploy, Scale delivery flow",
     photographer: "Syntax Flow (AI-generated, supplied by the owner)",
     page: "",
   },
@@ -156,7 +147,7 @@ export const media: Record<MediaKey, Media> = {
     key: "genBanner",
     source: "generated",
     sourceId: "sf-gen-banner",
-    alt: "Illustration: the Syntax Flow mascot beside panels for talent solutions, AI and automation, cloud and infrastructure, digital transformation, product and engineering, and consulting",
+    alt: "Illustration: glowing panels for AI and automation, cloud and infrastructure, digital transformation, product and engineering, and consulting",
     photographer: "Syntax Flow (AI-generated, supplied by the owner)",
     page: "",
   },

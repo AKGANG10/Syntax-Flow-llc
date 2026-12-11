@@ -6,9 +6,9 @@ import { ButtonLink, Container, CtaBand, PageHero, Section, SectionHeading, cx }
 import { engagementModels, solutions } from "@/content/capabilities";
 
 export const metadata: Metadata = {
-  title: "Solutions: Technology, Talent and Transformation",
+  title: "Solutions: IT Services and IT Consulting",
   description:
-    "AI and intelligent automation, cloud, software engineering, data, digital transformation, cybersecurity, talent solutions and managed technology services from Syntax Flow.",
+    "AI and intelligent automation, cloud, software engineering, data, digital transformation, cybersecurity, IT consulting and managed technology services from Syntax Flow.",
   alternates: { canonical: "/solutions" },
 };
 
@@ -18,7 +18,7 @@ export default function SolutionsPage() {
       <PageHero
         eyebrow="Solutions"
         title="Everything it takes to build, run and scale."
-        lead="IT services and IT consulting, with talent solutions: eight capabilities, delivered separately or as one engagement."
+        lead="IT services and IT consulting: eight capabilities, delivered separately or as one engagement."
         motifSeed={13}
       >
         <ButtonLink href="/contact">Start a Conversation</ButtonLink>
@@ -29,7 +29,7 @@ export default function SolutionsPage() {
 
       <ServicePillars
         id="solutions-what"
-        image={<PhotoFrame name="genCapabilities" fallback="transformation" className="aspect-[21/9] w-full max-sm:aspect-[16/9]" sizes="(min-width: 1280px) 1200px, 100vw" parallax={false} />}
+        image={<PhotoFrame name="genTeam" fallback="transformation" className="aspect-[21/9] w-full max-sm:aspect-[16/9]" sizes="(min-width: 1280px) 1200px, 100vw" parallax={false} />}
       />
 
       <Section id="all" aria-labelledby="solutions-all" className="noise">
@@ -44,7 +44,7 @@ export default function SolutionsPage() {
 
       <Section tone="ink" aria-labelledby="solutions-models">
         <Container>
-          <SectionHeading id="solutions-models" tone="dark" eyebrow="Engagement" title="Build, scale or transform." />
+          <SectionHeading id="solutions-models" tone="dark" eyebrow="Engagement" title="Build, run or transform." />
           <ul className="mt-12 grid gap-5 lg:grid-cols-3">
             {engagementModels.map((m, i) => (
               <li key={m.id} className={cx("flex flex-col rounded-[var(--radius-panel)] p-8 ring-1", i === 2 ? "bg-flow-500/15 ring-flow-400/40" : "bg-white/[0.04] ring-white/10")}>
@@ -63,10 +63,10 @@ export default function SolutionsPage() {
 
       <CtaBand
         title="Not sure which path fits?"
-        lead="Describe the outcome you need. We will map the technology and the team it takes."
+        lead="Describe the outcome you need. We will map the technology and the plan it takes."
         actions={[
           { label: "Start a Conversation", href: "/contact" },
-          { label: "Talk to an Expert", href: "/contact?need=both" },
+          { label: "Talk to a Consultant", href: "/contact?need=consulting" },
         ]}
       />
     </>

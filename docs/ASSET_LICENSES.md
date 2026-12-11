@@ -29,15 +29,16 @@ Supplied by the owner on 2026-11-18, created with an AI image tool (ChatGPT). Un
 
 | Key | Content | Used on |
 |---|---|---|
-| genBanner | Mascot with six service panels | Home: What we do |
-| genCapabilities | Hanging service panels | Solutions |
-| genCloud | Engineers planning a cloud architecture | Technology |
-| genTeam | Team with a Discover to Scale delivery flow | Talent |
-| genDevelopers | Developers reviewing code and dashboards | Careers |
+| genBanner | Five service panels (cropped) | Home: What we do |
+| genCloud | Engineers reviewing a cloud architecture (cropped) | Technology |
+| genTeam | Team with a Discover to Scale delivery flow (cropped) | Solutions |
+| genDevelopers | Developers working through code (cropped) | Careers |
+
+**Crops (2026-12-11):** every supplied illustration prints the old tagline "Technology. Talent. Transformation.", and the banner shows a "Talent Solutions" panel. `scripts/import-photos.mjs` crops each one so that text never reaches the site. genCapabilities was withdrawn: its "Talent Intelligence" panel sits in the middle of the image and cannot be cropped out. Check any new illustration for printed text before use.
 
 **Not used, and why:** images showing invented results ("+42% operational efficiency", "128K+ talent network", "1,248 active candidates, 86% placement rate") would read as real Syntax Flow figures; branded office and lobby scenes would read as photos of the real office; the rest were near-duplicates.
 
-**Usage rule:** stock photos are illustrative. Never caption them as Syntax Flow staff, offices or clients, and never use them as evidence of real events. Several show identifiable people; the Unsplash License does not grant rights for uses that imply those people endorse Syntax Flow.
+**Usage rule:** stock photos are illustrative. Never caption them as Syntax Flow employees, offices or clients, and never use them as evidence of real events. Several show identifiable people; the Unsplash License does not grant rights for uses that imply those people endorse Syntax Flow.
 
 ## Typefaces
 

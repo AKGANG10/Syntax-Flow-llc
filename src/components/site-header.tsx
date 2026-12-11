@@ -228,8 +228,8 @@ export function SiteHeader() {
             <Link href="/contact" className={buttonClass("primary")}>
               Start a Conversation
             </Link>
-            <Link href="/careers#join" className={buttonClass("secondary")}>
-              Join Our Network
+            <Link href="/careers" className={buttonClass("secondary")}>
+              Careers
             </Link>
           </div>
         </nav>

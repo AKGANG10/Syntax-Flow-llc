@@ -9,7 +9,6 @@ const routes: { path: string; priority: number }[] = [
   { path: "/solutions", priority: 0.9 },
   { path: "/solutions/transformation", priority: 0.9 },
   { path: "/solutions/technology", priority: 0.9 },
-  { path: "/solutions/talent", priority: 0.9 },
   { path: "/platform", priority: 0.7 },
   { path: "/industries", priority: 0.7 },
   { path: "/careers", priority: 0.8 },

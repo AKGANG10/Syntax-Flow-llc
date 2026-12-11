@@ -9,11 +9,10 @@
 export const company = {
   legalName: "Syntax Flow LLC",
   shortName: "Syntax Flow",
-  tagline: "Technology × Talent",
   /** Plain category words: say what kind of company this is (see docs/CONTENT_INVENTORY.md). */
   category: "IT Services · IT Consulting",
   description:
-    "Syntax Flow is an IT services and IT consulting company headquartered in Dallas, Texas. We help organizations build, modernize and scale with intelligent technology and exceptional technical talent.",
+    "Syntax Flow is an IT services and IT consulting company headquartered in Dallas, Texas. We design, build, modernize and run intelligent technology: AI, software, cloud, data and cybersecurity.",
   email: "hr@syntaxflowllc.com",
   phone: { display: "+1 (409) 225-7834", href: "tel:+14092257834", e164: "+14092257834" },
   address: {
@@ -42,10 +41,9 @@ export const mainNav: NavGroup[] = [
   {
     label: "Solutions",
     children: [
-      { label: "All solutions", href: "/solutions", description: "IT services, IT consulting and talent solutions." },
+      { label: "All solutions", href: "/solutions", description: "IT services and IT consulting." },
       { label: "Technology", href: "/solutions/technology", description: "IT services: AI, software, cloud, data and security." },
-      { label: "Talent", href: "/solutions/talent", description: "Talent solutions: technical recruiting and dedicated teams." },
-      { label: "Transformation", href: "/solutions/transformation", description: "IT consulting: technology and talent in one plan." },
+      { label: "Transformation", href: "/solutions/transformation", description: "IT consulting: strategy, architecture and modernization." },
     ],
   },
   { label: "Platform", href: "/platform" },
@@ -61,7 +59,6 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     links: [
       { label: "All solutions", href: "/solutions" },
       { label: "Technology", href: "/solutions/technology" },
-      { label: "Talent", href: "/solutions/talent" },
       { label: "Transformation", href: "/solutions/transformation" },
       { label: "Platform demo", href: "/platform" },
       { label: "Industries", href: "/industries" },
@@ -80,9 +77,8 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     heading: "Get started",
     links: [
       { label: "Start a project", href: "/contact?need=technology" },
-      { label: "Find talent", href: "/contact?need=talent" },
+      { label: "Talk to a consultant", href: "/contact?need=consulting" },
       { label: "Transform with us", href: "/contact?need=transformation" },
-      { label: "Join our network", href: "/careers#join" },
       { label: "Contact", href: "/contact" },
     ],
   },

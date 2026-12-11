@@ -3,7 +3,7 @@
  *
  * Every value here is fictional sample data created to demonstrate the kind
  * of platforms Syntax Flow designs and builds. None of it describes Syntax
- * Flow's business, clients, staff or systems. The UI labels every dashboard
+ * Flow's business, clients, employees or systems. The UI labels every dashboard
  * "Interactive demo · Sample data". Do not reuse these numbers as facts.
  */
 
@@ -28,7 +28,7 @@ export function demoSeries(length: number, base: number, swing: number, seed: nu
 export const overview = {
   systemHealth: 98.7,
   aiProcesses: 1284,
-  activeTalent: 247,
+  securityChecks: 3412,
   activeSystems: 128,
   activeSystemsDelta: 14.8,
   throughput: demoSeries(24, 62, 18, 7),
@@ -52,52 +52,51 @@ export const regions = [
 export const uptime = Array.from({ length: 30 }, (_, i) => (i === 11 ? "warning" : i === 23 ? "error" : "healthy") as Status);
 export const latency = demoSeries(30, 48, 16, 11);
 
-export const talent = {
-  available: 412,
-  activeConsultants: 247,
-  placementsQuarter: 38,
-  avgDaysToFill: 19,
-  skills: [
-    { label: "Full stack", value: 22 },
-    { label: "Cloud", value: 24 },
-    { label: "Data", value: 18 },
-    { label: "AI/ML", value: 14 },
-    { label: "QA", value: 12 },
-    { label: "Security", value: 10 },
+export const security = {
+  score: 86,
+  openFindings: 23,
+  patchCompliance: 96,
+  mfaCoverage: 99,
+  resolvedThisWeek: 16,
+  findings: [
+    { label: "Critical", value: 1 },
+    { label: "High", value: 4 },
+    { label: "Medium", value: 9 },
+    { label: "Low", value: 9 },
   ],
-  pipeline: [
-    { label: "Sourced", value: 120 },
-    { label: "Screened", value: 64 },
-    { label: "Interviewing", value: 28 },
-    { label: "Offered", value: 9 },
-    { label: "Placed", value: 6 },
+  remediation: [
+    { label: "Detected", value: 48 },
+    { label: "Triaged", value: 41 },
+    { label: "Fixing", value: 23 },
+    { label: "Verified", value: 18 },
+    { label: "Closed", value: 16 },
   ],
-  locations: [
-    { label: "Texas", value: 34 },
-    { label: "California", value: 22 },
-    { label: "New York", value: 15 },
-    { label: "Illinois", value: 9 },
-    { label: "Remote, US", value: 20 },
+  exposure: [
+    { label: "Cloud", value: 34 },
+    { label: "Web apps", value: 26 },
+    { label: "Endpoints", value: 18 },
+    { label: "Identity", value: 12 },
+    { label: "Network", value: 10 },
   ],
-  experience: [
-    { label: "0-3 yrs", value: 18 },
-    { label: "3-6 yrs", value: 34 },
-    { label: "6-10 yrs", value: 31 },
-    { label: "10+ yrs", value: 17 },
+  daysToFix: [
+    { label: "Critical", value: 1 },
+    { label: "High", value: 3 },
+    { label: "Medium", value: 6 },
+    { label: "Low", value: 12 },
   ],
-  matrixRoles: ["Backend", "Frontend", "Data", "Cloud", "AI/ML"],
-  matrixSkills: ["Python", "TypeScript", "SQL", "AWS", "Kubernetes", "ML"],
+  matrixSystems: ["Customer API", "Payments", "Data platform", "ERP bridge", "Web app"],
+  matrixControls: ["MFA", "Encryption", "Patching", "Logging", "Backups"],
   matrix: [
-    [0.8, 0.4, 0.6, 0.5, 0.4, 0.2],
-    [0.3, 0.9, 0.3, 0.3, 0.2, 0.1],
-    [0.8, 0.2, 0.9, 0.5, 0.3, 0.5],
-    [0.5, 0.3, 0.3, 0.9, 0.8, 0.2],
-    [0.9, 0.3, 0.6, 0.5, 0.4, 0.9],
+    [1, 0.9, 0.9, 0.8, 0.9],
+    [1, 1, 0.9, 0.9, 1],
+    [0.9, 0.8, 0.7, 0.9, 0.8],
+    [0.6, 0.5, 0.4, 0.6, 0.7],
+    [1, 0.9, 0.8, 0.7, 0.9],
   ],
-  matches: [
-    { role: "Senior data engineer", score: 94 },
-    { role: "Cloud architect", score: 89 },
-    { role: "AI/ML engineer", score: 86 },
+  triage: [
+    { item: "Expiring TLS certificate", score: 94 },
+    { item: "Outdated payments library", score: 89 },
+    { item: "Unusual sign-in pattern", score: 86 },
   ],
 };
 
@@ -108,7 +107,7 @@ export const ai = {
   models: [
     { name: "Document classifier", status: "healthy" as Status, detail: "Accuracy 96% (eval set)" },
     { name: "Support summarizer", status: "processing" as Status, detail: "Re-indexing" },
-    { name: "Talent matching", status: "healthy" as Status, detail: "Human review on" },
+    { name: "Alert triage", status: "healthy" as Status, detail: "Human review on" },
   ],
   timeline: ["Agent triaged 14 tickets", "Workflow drafted 3 reports", "Model evaluation passed", "Human approved 12 actions"],
   recommendation: "Add a second worker to the ingestion pipeline before the Monday peak.",
@@ -151,17 +150,17 @@ export const transformation = {
     { label: "Scope", status: "healthy" as Status },
     { label: "Budget", status: "healthy" as Status },
     { label: "Schedule", status: "warning" as Status },
-    { label: "Team", status: "healthy" as Status },
+    { label: "Quality", status: "healthy" as Status },
   ],
 };
 
 export const activityPool = [
   "System optimized",
   "AI workflow deployed",
-  "New talent matched",
+  "Backup verified",
   "Cloud service connected",
   "Data pipeline optimized",
   "Security scan completed",
-  "Consultant onboarded",
+  "Patch rolled out",
   "API latency improved",
 ];

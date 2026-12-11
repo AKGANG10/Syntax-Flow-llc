@@ -6,7 +6,7 @@ import { company } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact: Start a Conversation",
-  description: "Tell Syntax Flow what you need to build: technology, technical talent, or both.",
+  description: "Tell Syntax Flow what you need: technology, IT consulting or a transformation.",
   alternates: { canonical: "/contact" },
 };
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
           <Eyebrow>Contact</Eyebrow>
           <h1 className="t-h1 mt-5 text-ink-950">Tell us what you need to build.</h1>
           <p className="t-lead mt-6 text-ink-600">
-            Choose technology, talent or both. A few questions help us route you to the right people the first time.
+            Choose technology, consulting or transformation. A few questions help us route you to the right team the first time.
           </p>
           <div className="mt-10 space-y-6 border-t border-ink-200 pt-8">
             <div>

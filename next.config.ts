@@ -66,6 +66,8 @@ const nextConfig: NextConfig = {
     return [
       // Renamed in the 2026-11 redesign; the old URL was live, so keep it working.
       { source: "/solutions/technology-talent", destination: "/solutions/transformation", permanent: true },
+      // Talent services were withdrawn on 2026-12-11 (IT services and IT consulting only); the URL was live.
+      { source: "/solutions/talent", destination: "/solutions", permanent: true },
       ...(wwwHost
         ? [
             {

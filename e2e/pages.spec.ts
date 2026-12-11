@@ -3,7 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 const routes = [
   "/",
   "/solutions/technology",
-  "/solutions/talent",
   "/solutions",
   "/solutions/transformation",
   "/platform",
@@ -75,6 +74,12 @@ test("the renamed Technology + Talent URL redirects permanently", async ({ reque
   const res = await request.get("/solutions/technology-talent", { maxRedirects: 0 });
   expect(res.status()).toBe(308);
   expect(res.headers()["location"]).toBe("/solutions/transformation");
+});
+
+test("the withdrawn talent page redirects permanently to solutions", async ({ request }) => {
+  const res = await request.get("/solutions/talent", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toBe("/solutions");
 });
 
 test("hero uses WebGL on capable desktops and 2D canvas elsewhere", async ({ page, isMobile }) => {

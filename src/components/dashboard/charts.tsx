@@ -293,7 +293,7 @@ export function ProgressList({ items, unit = "%", max = 100, label }: { items: {
   );
 }
 
-type NetNode = { id: string; label: string; x: number; y: number; kind?: "tech" | "talent" | "core" };
+type NetNode = { id: string; label: string; x: number; y: number; kind?: "tech" | "ring" | "core" };
 
 /** Nodes that connect one by one when visible, with data flowing on the links. */
 export function NetworkGraph({ nodes, links, label, height = 160, highlight }: { nodes: NetNode[]; links: [string, string][]; label: string; height?: number; highlight?: string }) {
@@ -331,8 +331,8 @@ export function NetworkGraph({ nodes, links, label, height = 160, highlight }: {
               cx={n.x}
               cy={n.y}
               r={n.kind === "core" ? 4 : 2.6}
-              fill={n.kind === "talent" ? "#0a1422" : n.kind === "core" ? "#4a97c4" : "#3a92c2"}
-              stroke={n.kind === "core" || n.kind === "talent" ? "#e1f0f8" : "none"}
+              fill={n.kind === "ring" ? "#0a1422" : n.kind === "core" ? "#4a97c4" : "#3a92c2"}
+              stroke={n.kind === "core" || n.kind === "ring" ? "#e1f0f8" : "none"}
               strokeWidth={n.kind === "core" ? 1.4 : 0.8}
             />
             <text x={n.x} y={n.y + (n.kind === "core" ? 8.5 : 7)} textAnchor="middle" fontSize="3.4" fill="#b4bfcc" fontFamily="var(--font-sans)">
@@ -368,15 +368,15 @@ export function ActivityFeed({ items }: { items: { id: number; text: string; tim
   );
 }
 
-/** Role-by-skill coverage as a real table (screen readers get the values). */
-export function SkillMatrix({ rows, cols, values, caption }: { rows: string[]; cols: string[]; values: number[][]; caption: string }) {
+/** Row-by-column coverage as a real table (screen readers get the values). */
+export function SkillMatrix({ rows, cols, values, caption, rowHeader = "Row" }: { rows: string[]; cols: string[]; values: number[][]; caption: string; rowHeader?: string }) {
   return (
     <table className="w-full border-separate border-spacing-1 text-[0.62rem]">
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr>
           <th scope="col" className="sr-only">
-            Role
+            {rowHeader}
           </th>
           {cols.map((c) => (
             <th key={c} scope="col" className="pb-1 font-medium text-ink-400">

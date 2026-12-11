@@ -1,6 +1,6 @@
 # Syntax Flow website
 
-Marketing and lead-generation site for **Syntax Flow LLC**, a technology and talent solutions company in Dallas, Texas. It presents both pillars (Technology and Talent), the combined Technology + Talent offer, and routes visitors into the right inquiry: technology, talent, both, or joining the talent network.
+Marketing and lead-generation site for **Syntax Flow LLC**, an IT services and IT consulting company in Dallas, Texas. It presents both (IT services and IT consulting) and routes visitors into the right inquiry: technology, consulting or transformation, plus careers applications for jobs at Syntax Flow.
 
 Status: **live at https://syntaxflowllc.com** (Vercel). Contact forms show a fallback until the EmailJS keys are set. Canonical URL: https://syntaxflowllc.com. See [docs/WORK_QUEUE.md](docs/WORK_QUEUE.md) for evidence and what is left before launch, and [docs/DEPLOY.md](docs/DEPLOY.md) to go live.
 
@@ -43,7 +43,7 @@ Copy `.env.example` to `.env.local`. Nothing secret belongs in the repository.
 | `NEXT_PUBLIC_SITE_URL` | Production | Canonical origin for metadata, sitemap and structured data |
 | `INQUIRY_DELIVERY` | Production | `emailjs`. Unset in production means forms refuse submissions with a clear message |
 | `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY` | With `emailjs` | Server-side EmailJS credentials |
-| `EMAILJS_TEMPLATE_ID_CANDIDATE` | No | Separate template for talent network sign-ups |
+| `EMAILJS_TEMPLATE_ID_CANDIDATE` | No | Separate template for careers applications |
 | `INQUIRY_RATE_LIMIT_MAX` | No | Submissions per client per 10 minutes (default 5) |
 | `SITE_INDEXABLE` | Preview/staging | `false` to block indexing |
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy notice" updated="November 18, 2026">
+    <LegalPage title="Privacy notice" updated="December 11, 2026">
       <section>
         <h2>Who we are</h2>
         <p>
@@ -27,11 +27,11 @@ export default function PrivacyPage() {
         <p>We collect only the information you choose to send us through our forms:</p>
         <ul>
           <li>
-            <strong>Business inquiries:</strong> your name, work email, company, optional phone number, and what you tell us about the technology or talent you need.
+            <strong>Business inquiries:</strong> your name, work email, company, optional phone number, and what you tell us about the technology or consulting you need.
           </li>
           <li>
-            <strong>Talent network sign-ups:</strong> your name, email, optional phone number, location, preferred roles, skills, work and engagement preferences, an optional
-            profile link and an optional message.
+            <strong>Careers applications:</strong> your name, email, optional phone number, location, the positions you are interested in, skills, work preference, an
+            optional profile link and an optional message.
           </li>
         </ul>
         <p>We do not accept resumes, identity documents or payment details through this website.</p>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
         <h2>How we use it</h2>
         <ul>
           <li>To reply to your inquiry and discuss the services you asked about.</li>
-          <li>For talent network members, to contact you about roles that match your profile.</li>
+          <li>For job applicants, to consider you for positions at Syntax Flow and contact you about them.</li>
           <li>To protect the website from spam and abuse.</li>
         </ul>
         <p>We do not sell your information.</p>
@@ -63,14 +63,14 @@ export default function PrivacyPage() {
 
       <section>
         <h2>How long we keep it</h2>
-        <p>[To be confirmed by Syntax Flow: retention periods for business inquiries and talent network profiles, and how deletion requests are fulfilled.]</p>
+        <p>[To be confirmed by Syntax Flow: retention periods for business inquiries and careers applications, and how deletion requests are fulfilled.]</p>
       </section>
 
       <section>
         <h2>Your choices</h2>
         <p>
-          You can ask us what information we hold about you, ask us to correct it, or ask us to delete it, by emailing {company.email}. Talent network members can ask to be
-          removed from the network at any time.
+          You can ask us what information we hold about you, ask us to correct it, or ask us to delete it, by emailing {company.email}. Applicants can ask us to withdraw
+          their application at any time.
         </p>
       </section>
 

@@ -96,57 +96,8 @@ export const technologyCapabilities: Capability[] = [
   },
 ];
 
-export const talentCapabilities: Capability[] = [
-  {
-    id: "acquisition",
-    title: "Talent Acquisition",
-    summary: "Technical and leadership hiring for roles that are hard to fill well.",
-    items: [
-      "Technical recruiting",
-      "Executive technology recruiting",
-      "Contract recruiting",
-      "Direct hire and permanent placement",
-      "Contract-to-hire",
-    ],
-  },
-  {
-    id: "specialists",
-    title: "Technical Specialists",
-    summary: "Specialists who can contribute from the first sprint.",
-    items: [
-      "Software, full stack, backend, frontend and mobile engineers",
-      "Data engineers and data scientists",
-      "DevOps and cloud engineers",
-      "AI/ML engineers",
-      "Cybersecurity professionals",
-      "QA engineers",
-      "Business analysts, project and product managers",
-      "Enterprise technology specialists",
-    ],
-  },
-  {
-    id: "teams",
-    title: "Dedicated Teams",
-    summary: "Complete teams, not just individual candidates.",
-    items: ["Engineering teams", "AI teams", "Cloud and DevOps teams", "Data teams", "QA teams", "Product teams"],
-  },
-  {
-    id: "workforce",
-    title: "Workforce Solutions",
-    summary: "Planning and scaling the technical workforce behind your roadmap.",
-    items: [
-      "Technical workforce planning",
-      "Resource augmentation",
-      "Team scaling",
-      "Workforce optimization",
-      "Technical talent pipelines",
-      "Global sourcing where legally and operationally appropriate",
-    ],
-  },
-];
-
 /** Visual identifier for a solution's mini-visualization (src/components/mini-viz.tsx). */
-export type VizKind = "ai" | "cloud" | "software" | "data" | "transformation" | "security" | "talent" | "managed";
+export type VizKind = "ai" | "cloud" | "software" | "data" | "transformation" | "security" | "consulting" | "managed";
 
 export type Solution = {
   id: string;
@@ -155,7 +106,7 @@ export type Solution = {
   details: string[];
   viz: VizKind;
   href: string;
-  pillar: "technology" | "talent" | "both";
+  pillar: "technology" | "consulting" | "both";
 };
 
 /** The eight solutions from the redesign brief, one card each. */
@@ -200,7 +151,7 @@ export const solutions: Solution[] = [
     id: "transformation",
     title: "Digital Transformation",
     summary: "Modernize the systems and the ways of working behind them, together.",
-    details: ["Modernization roadmaps", "Platform and process redesign", "Change and adoption support", "Technology and team planning in one plan"],
+    details: ["Modernization roadmaps", "Platform and process redesign", "Change and adoption support", "Strategy and delivery in one plan"],
     viz: "transformation",
     href: "/solutions/transformation",
     pillar: "both",
@@ -215,42 +166,42 @@ export const solutions: Solution[] = [
     pillar: "technology",
   },
   {
-    id: "talent",
-    title: "Talent Solutions",
-    summary: "Technical recruiting and complete teams for roles that are hard to fill well.",
-    details: ["Technical and executive recruiting", "Contract, contract-to-hire and direct hire", "Dedicated engineering teams", "Workforce planning"],
-    viz: "talent",
-    href: "/solutions/talent",
-    pillar: "talent",
+    id: "consulting",
+    title: "IT Consulting & Strategy",
+    summary: "Strategy and architecture advice you can act on, before you commit to a build.",
+    details: ["Technology strategy and roadmaps", "Solution and cloud architecture", "Build, buy or modernize decisions", "Security and compliance advisory"],
+    viz: "consulting",
+    href: "/solutions/transformation",
+    pillar: "consulting",
   },
   {
     id: "managed",
     title: "Managed Technology Services",
     summary: "Ongoing operation, support and improvement of the systems you depend on.",
-    details: ["Monitoring and incident response", "Maintenance and upgrades", "Performance and cost reviews", "Specialists on call when you need them"],
+    details: ["Monitoring and incident response", "Maintenance and upgrades", "Performance and cost reviews", "Documentation and runbooks"],
     viz: "managed",
     href: "/contact?need=technology",
-    pillar: "both",
+    pillar: "technology",
   },
 ];
 
-/** The signature "Flow" journey. Each step names which side of the company leads. */
+/** The signature "Flow" journey. Each step names which side of the company leads: IT services (technology) or IT consulting. */
 export const flowSteps = [
   {
     id: "discover",
     title: "Discover",
     lead: "Start with the outcome.",
     text: "We define the business problem, the people affected, the constraints and what success has to look like before anything is designed.",
-    points: ["Business goals and constraints", "Current systems and team audit"],
-    pillar: "both",
+    points: ["Business goals and constraints", "Current systems audit"],
+    pillar: "consulting",
   },
   {
     id: "design",
     title: "Design",
-    lead: "Shape the solution and the team.",
-    text: "Architecture, delivery plan and the skills it will take are designed together, so the plan you approve is one you can staff.",
-    points: ["Solution architecture", "Team and skills plan"],
-    pillar: "technology",
+    lead: "Shape the solution.",
+    text: "Architecture, delivery plan, security and cost are designed together, so the plan you approve is one that can be built.",
+    points: ["Solution architecture", "Delivery plan and estimates"],
+    pillar: "consulting",
   },
   {
     id: "build",
@@ -263,24 +214,24 @@ export const flowSteps = [
   {
     id: "connect",
     title: "Connect",
-    lead: "Bring in the right people.",
-    text: "Specialists, contractors and permanent hires recruited for the system you are building, by people who understand the work.",
-    points: ["Technical recruiting", "Dedicated teams"],
-    pillar: "talent",
+    lead: "Join it to what you already run.",
+    text: "APIs, data and integrations that connect the new system to the tools, records and workflows the business depends on.",
+    points: ["API and system integration", "Data migration"],
+    pillar: "technology",
   },
   {
     id: "scale",
     title: "Scale",
-    lead: "Grow capacity on both sides.",
-    text: "The platform scales with demand and the team scales with the roadmap, without starting over with a new vendor.",
-    points: ["Cloud and reliability", "Team extension"],
-    pillar: "both",
+    lead: "Grow without starting over.",
+    text: "The platform scales with demand, with monitoring, performance tuning and cost control built in.",
+    points: ["Cloud and reliability", "Performance and cost"],
+    pillar: "technology",
   },
   {
     id: "transform",
     title: "Transform",
     lead: "Outcomes that last.",
-    text: "Modern systems, a capable team and the knowledge to keep improving: the business moves differently, not just faster.",
+    text: "Modern systems and the documentation to keep improving them: the business moves differently, not just faster.",
     points: ["Operations and continuous improvement", "Knowledge that stays with you"],
     pillar: "both",
   },
@@ -297,17 +248,17 @@ export const engagementModels = [
     cta: { label: "Build With Us", href: "/contact?need=technology" },
   },
   {
-    id: "scale",
-    name: "Scale",
-    headline: "We provide technical talent and teams.",
-    examples: ["Individual specialists", "Contract talent", "Direct hire", "Dedicated teams", "Engineering teams", "Workforce solutions"],
-    cta: { label: "Find Talent", href: "/contact?need=talent" },
+    id: "run",
+    name: "Run",
+    headline: "We operate and improve the systems you depend on.",
+    examples: ["Monitoring", "Incident response", "Maintenance", "Upgrades", "Performance reviews", "Cloud cost optimization"],
+    cta: { label: "Talk to Us", href: "/contact?need=technology" },
   },
   {
     id: "transform",
     name: "Transform",
-    headline: "We combine technology and talent.",
-    examples: ["Architecture", "Engineering", "Cloud", "Cybersecurity", "Project leadership", "Technical specialists"],
+    headline: "We advise, then deliver.",
+    examples: ["Technology strategy", "Architecture", "Modernization roadmaps", "Cloud", "Cybersecurity", "Delivery governance"],
     cta: { label: "Transform With Us", href: "/contact?need=transformation" },
   },
 ] as const;

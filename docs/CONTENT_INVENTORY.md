@@ -24,8 +24,8 @@ What the company supplied, what is still missing, and which statements need conf
 | Item | Page | Notes |
 |---|---|---|
 | Technology case study | Work | Approved project, verified results |
-| Talent success story | Work | Real time-to-fill, quality, retention |
-| Technology + Talent engagement story | Work | Approved, verified |
+| Consulting engagement story | Work | Approved, with the decisions it led to |
+| Transformation program story | Work | Approved, verified |
 | Leadership profiles (3 slots) | Company | Name, role, licensed photo, verified bio |
 | Culture and team story | Company | Real working culture |
 | Data handling and retention policy | Trust, Privacy | Retention periods, internal access, deletion process |
@@ -38,10 +38,10 @@ What the company supplied, what is still missing, and which statements need conf
 
 These are written as company commitments. Confirm each is true or edit it:
 
-1. Careers: "Syntax Flow never asks candidates to pay a fee, buy equipment or share banking details to apply."
-2. Careers: "Our recruiters use @syntaxflowllc.com email addresses."
-3. Careers: "We introduce you only to roles that fit, and only with your agreement."
-4. Talent: "We stay in touch after the start date to make sure the placement is working."
+1. Careers: "Syntax Flow never asks applicants to pay a fee, buy equipment or share banking details to apply."
+2. Careers: "Our hiring team uses @syntaxflowllc.com email addresses."
+3. Careers: "An offer, Form I-9 and E-Verify, then onboarding with your new team."
+4. (Withdrawn with the talent page, 2026-12-11.)
 5. Company: the four "How we work" principles.
 6. Home: "We publish client results only with permission and with real, checked numbers."
 7. Company: the brand story line, "Many strands of technology and people, converging where the work happens and moving forward together."
@@ -65,4 +65,4 @@ The "AI platform" example (Home) and "Modernizing an existing platform" example 
 
 ## Positioning
 
-- Owner direction (2026-12-02, replaces 2026-11-18): Syntax Flow is an **IT services and IT consulting company**. Technical recruiting stays as one service, "Talent Solutions". Do not use "IT staffing", "staffing agency" or "recruitment firm" anywhere.
+- Owner direction (2026-12-11, replaces 2026-12-02): Syntax Flow is an **IT services and IT consulting company only**. The client and CEO read any offer of people as staffing, so the site has no talent, staffing or recruiting service, no talent network and no wording such as dedicated teams, team extension, specialists, placements, contract-to-hire, headcount or workforce. Pillars: Technology (IT services) and Consulting (IT consulting); "both" is Transformation. /solutions/talent redirects to /solutions. Careers covers jobs at Syntax Flow only.

@@ -18,13 +18,11 @@ const octet = () => Math.floor(Math.random() * 254) + 1;
 
 function inquiry(overrides: Record<string, unknown> = {}) {
   return {
-    kind: "talent",
+    kind: "consulting",
     name: "Email Tester",
     email: `email-${Date.now()}-${octet()}@example.com`,
     company: "Example Co",
-    roles: "A senior data engineer for a six month contract",
-    headcount: "1",
-    engagement: "contract",
+    goal: "Plan the move of our data platform to the cloud",
     timeline: "1-3-months",
     elapsedMs: 9000,
     ...overrides,
@@ -61,8 +59,8 @@ test("delivers through EmailJS with the expected payload", async () => {
   });
   const p = sent!.body.template_params;
   expect(p.reply_to).toBe(payload.email);
-  expect(p.subject).toContain("Talent request from Email Tester");
-  expect(p.body).toContain("Roles / team:");
+  expect(p.subject).toContain("Consulting inquiry from Email Tester");
+  expect(p.body).toContain("Goal: Plan the move of our data platform to the cloud");
   expect(p.body).toContain(json.reference);
   // Stock-template aliases
   expect(p).toMatchObject({ name: "Email Tester", email: payload.email, title: p.subject, message: p.body, company: "Example Co" });
@@ -85,7 +83,7 @@ test("production without delivery configured refuses with 503", async () => {
 
 test("www redirects permanently to the apex", async () => {
   const { status, location } = await new Promise<{ status?: number; location?: string }>((resolve, reject) => {
-    const req = http({ host: "localhost", port: UNCONFIGURED_PORT, path: "/solutions/talent?x=1", headers: { host: "www.syntaxflowllc.com" } }, (res) => {
+    const req = http({ host: "localhost", port: UNCONFIGURED_PORT, path: "/solutions/technology?x=1", headers: { host: "www.syntaxflowllc.com" } }, (res) => {
       resolve({ status: res.statusCode, location: res.headers.location });
       res.resume();
     });
@@ -93,5 +91,5 @@ test("www redirects permanently to the apex", async () => {
     req.end();
   });
   expect(status).toBe(308);
-  expect(location).toBe("https://syntaxflowllc.com/solutions/talent?x=1");
+  expect(location).toBe("https://syntaxflowllc.com/solutions/technology?x=1");
 });

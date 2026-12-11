@@ -102,7 +102,7 @@ export function IndustryRail({ items }: { items: Industry[] }) {
                         {t}
                       </span>
                     ))}
-                    {ind.talent.slice(0, 1).map((t) => (
+                    {ind.consulting.slice(0, 1).map((t) => (
                       <span key={t} className="rounded-full px-2.5 py-1 text-xs text-ink-200 ring-1 ring-inset ring-white/20">
                         {t}
                       </span>

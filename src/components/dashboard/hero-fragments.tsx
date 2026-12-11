@@ -1,4 +1,4 @@
-import { overview, talent } from "@/content/demo-data";
+import { overview, security } from "@/content/demo-data";
 import { Sparkline } from "./charts";
 
 /** Small dashboard fragments floating in the hero (desktop). Decorative and labelled as demo. */
@@ -15,12 +15,12 @@ export function HeroFragments() {
       </div>
       <div className="glass fade-up rounded-2xl p-4" style={{ ["--d" as string]: "1250ms" }}>
         <p className="flex items-center justify-between font-mono text-[0.6rem] tracking-[0.14em] text-ink-500 uppercase">
-          <span>Talent matched</span>
+          <span>Findings resolved</span>
           <span className="text-flow-700">Demo</span>
         </p>
         <p className="mt-1 flex items-baseline gap-2 text-2xl font-extrabold tracking-[-0.03em] text-ink-950">
-          {talent.matches.length * 4}
-          <span className="text-xs font-semibold text-ink-500">roles this week</span>
+          {security.resolvedThisWeek}
+          <span className="text-xs font-semibold text-ink-500">this week</span>
         </p>
       </div>
     </div>

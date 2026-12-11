@@ -4,7 +4,7 @@
  * This file must stay free of server-only imports.
  */
 
-export const needs = ["technology", "talent", "transformation", "both"] as const;
+export const needs = ["technology", "consulting", "transformation"] as const;
 export type Need = (typeof needs)[number];
 
 export const areaOptions = [
@@ -31,33 +31,11 @@ export const budgetOptions = [
   { value: "not-sure", label: "Not sure yet" },
 ] as const;
 
-export const headcountOptions = [
-  { value: "1", label: "1 person" },
-  { value: "2-5", label: "2 to 5 people" },
-  { value: "6-10", label: "6 to 10 people" },
-  { value: "10-plus", label: "More than 10" },
-  { value: "not-sure", label: "Not sure yet" },
-] as const;
-
-export const hiringEngagementOptions = [
-  { value: "contract", label: "Contract" },
-  { value: "contract-to-hire", label: "Contract-to-hire" },
-  { value: "direct-hire", label: "Direct hire" },
-  { value: "dedicated-team", label: "Dedicated team" },
-  { value: "not-sure", label: "Not sure yet" },
-] as const;
-
 export const workPreferenceOptions = [
   { value: "remote", label: "Remote" },
   { value: "hybrid", label: "Hybrid" },
   { value: "onsite", label: "On-site" },
   { value: "flexible", label: "Flexible" },
-] as const;
-
-export const candidateEngagementOptions = [
-  { value: "contract", label: "Contract" },
-  { value: "full-time", label: "Full-time" },
-  { value: "either", label: "Either" },
 ] as const;
 
 export const limits = {

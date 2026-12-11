@@ -125,25 +125,21 @@ function Security() {
   );
 }
 
-function Talent() {
-  const people = [
-    [30, 30],
-    [26, 80],
-    [80, 14],
-    [134, 30],
-    [138, 80],
-    [80, 96],
-  ];
+/** A plan, two options weighed, one path chosen. */
+function Consulting() {
   return (
     <>
-      {people.map(([x, y], i) => (
-        <line key={i} x1="80" y1="55" x2={x} y2={y} stroke={sky} strokeWidth="1.4" style={i % 2 ? dash(1.4, i * 0.15) : undefined} />
+      <rect x="10" y="14" width="46" height="32" rx="6" fill="#fff" stroke={ink} strokeWidth="1.6" />
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x="17" y={21 + i * 7} width={i === 2 ? 18 : 32} height="3" rx="1.5" fill={i === 0 ? sky : "#d6dde5"} />
       ))}
-      <path d="M30 30L80 14 134 30M26 80l54 16 58-16" stroke="#d6dde5" strokeWidth="1" fill="none" />
-      {people.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="7" fill="#fff" stroke={ink} strokeWidth="2.2" style={anim("viz-pulse", 2, i * 0.2)} />
-      ))}
-      <circle cx="80" cy="55" r="11" fill="#4a97c4" stroke={ink} strokeWidth="3.5" />
+      <path d="M24 80h34" stroke={steel} strokeWidth="1.8" style={dash(1.4)} />
+      <path d="M58 80c18 0 20-28 40-28h28" stroke={steel} strokeWidth="1.8" fill="none" style={dash(1.2, 0.2)} />
+      <path d="M58 80c18 0 20 14 40 14" stroke="#d6dde5" strokeWidth="1.4" fill="none" strokeDasharray="3 4" />
+      <circle cx="24" cy="80" r="6" fill="#fff" stroke={ink} strokeWidth="2.2" style={anim("viz-pulse", 2)} />
+      <circle cx="58" cy="80" r="6" fill="#fff" stroke={ink} strokeWidth="2.2" style={anim("viz-pulse", 2, 0.3)} />
+      <circle cx="98" cy="94" r="4" fill="#e9eef3" stroke="#8392a5" strokeWidth="1.2" />
+      <circle cx="136" cy="52" r="10" fill="#4a97c4" stroke={ink} strokeWidth="3" style={anim("viz-pulse", 1.8, 0.6)} />
     </>
   );
 }
@@ -166,7 +162,7 @@ function Managed() {
   );
 }
 
-const views: Record<VizKind, () => JSX.Element> = { ai: AI, cloud: Cloud, software: Software, data: Data, transformation: Transformation, security: Security, talent: Talent, managed: Managed };
+const views: Record<VizKind, () => JSX.Element> = { ai: AI, cloud: Cloud, software: Software, data: Data, transformation: Transformation, security: Security, consulting: Consulting, managed: Managed };
 
 export function MiniViz({ kind, className, live }: { kind: VizKind; className?: string; live?: boolean }) {
   const View = views[kind];

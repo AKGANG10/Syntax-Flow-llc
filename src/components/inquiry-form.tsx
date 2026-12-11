@@ -6,9 +6,6 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent, ty
 import {
   areaOptions,
   budgetOptions,
-  candidateEngagementOptions,
-  headcountOptions,
-  hiringEngagementOptions,
   limits,
   needs,
   timelineOptions,
@@ -197,19 +194,14 @@ function validate(kind: Kind, d: FormData): Errors {
   if (!EMAIL_RE.test(s("email"))) e.email = "Enter a valid email address.";
   if (s("phone") && !/^[+()\d\s.-]*$/.test(s("phone"))) e.phone = "Use digits, spaces and + ( ) - only.";
 
-  // Business paths: only the core question, name, email (and company for talent) are required.
+  // Business paths: only the core question, name and email are required.
   if (kind === "technology") detail("project", "Tell us a little about what you are building (at least 10 characters).");
-  if (kind === "talent") {
-    detail("roles", "Describe the role or team you need (at least 10 characters).");
-    req("company", "Enter your company name.");
-  }
-  if (kind === "both" || kind === "transformation") detail("goal", "Tell us what you are trying to accomplish (at least 10 characters).");
+  if (kind === "consulting" || kind === "transformation") detail("goal", "Tell us what you are trying to accomplish (at least 10 characters).");
   if (kind === "candidate") {
     req("location", "Enter your city and state, or country.");
     req("roles", "Tell us which roles you are interested in.");
     req("skills", "List your main skills.");
     req("workPreference", "Choose a work preference.");
-    req("engagement", "Choose an engagement type.");
     const url = s("profileUrl");
     if (url && !/^https:\/\/\S+\.\S+/.test(url)) e.profileUrl = "Enter a full https:// link, or leave this empty.";
     if (d.get("consent") !== "on") e.consent = "Please confirm you have read the privacy notice.";
@@ -224,7 +216,7 @@ function toPayload(kind: Kind, d: FormData, elapsedMs: number) {
     const value = String(v).trim();
     if (value) out[k] = value;
   }
-  if (kind === "technology" || kind === "both" || kind === "transformation") out.areas = d.getAll("areas").map(String);
+  if (kind !== "candidate") out.areas = d.getAll("areas").map(String);
   if (kind === "candidate") out.consent = d.get("consent") === "on";
   return out;
 }
@@ -406,13 +398,13 @@ function Success({
         </svg>
       </span>
       <h2 className="t-h3 mt-6 text-ink-950">
-        {status.duplicate ? "We already have this one." : candidate ? `Thank you${status.name ? `, ${status.name}` : ""}. You are in our network.` : `Thank you${status.name ? `, ${status.name}` : ""}. We have your message.`}
+        {status.duplicate ? "We already have this one." : candidate ? `Thank you${status.name ? `, ${status.name}` : ""}. We have your application.` : `Thank you${status.name ? `, ${status.name}` : ""}. We have your message.`}
       </h2>
       <p className="mt-3 leading-relaxed text-ink-700">
         {status.duplicate
           ? "This exact submission reached us a few minutes ago, so we did not send it twice."
           : candidate
-            ? "A recruiter will contact you when a role matches your skills and preferences."
+            ? "We will contact you if a position on our team fits your experience."
             : "A member of our team will reply by email."}{" "}
         We will write to <span className="font-semibold text-ink-900">{status.email}</span>.
       </p>
@@ -420,7 +412,7 @@ function Success({
         Reference: <span className="font-medium text-ink-950">{status.reference}</span>
       </p>
       <button type="button" onClick={onReset} className={cx(buttonClass("secondary", "sm"), "mt-7")}>
-        {candidate ? "Submit another profile" : "Send another inquiry"}
+        {candidate ? "Send another application" : "Send another inquiry"}
       </button>
     </div>
   );
@@ -454,17 +446,15 @@ function SubmitRow({ submitting, label }: { submitting: boolean; label: string }
 /* ------------------------------------------------------ business inquiry */
 
 const needCards: { value: Need; title: string; text: string; node: string }[] = [
-  { value: "technology", title: "Technology", text: "Build or modernize a system.", node: "bg-flow-500" },
-  { value: "talent", title: "Talent", text: "Hire specialists or a whole team.", node: "border-[2.5px] border-ink-800 bg-white" },
-  { value: "transformation", title: "Transformation", text: "Change systems and ways of working.", node: "border-[2.5px] border-ink-800 bg-flow-200" },
-  { value: "both", title: "Technology + Talent", text: "The solution and the people to run it.", node: "border-[2.5px] border-ink-800 bg-flow-500" },
+  { value: "technology", title: "Technology", text: "Build, modernize or run a system.", node: "bg-flow-500" },
+  { value: "consulting", title: "Consulting", text: "Strategy, architecture or a technology decision.", node: "border-[2.5px] border-ink-800 bg-white" },
+  { value: "transformation", title: "Transformation", text: "Change systems and ways of working.", node: "border-[2.5px] border-ink-800 bg-flow-500" },
 ];
 
 const detailLabel: Record<Need, { name: string; label: string; hint: string }> = {
   technology: { name: "project", label: "What are you building?", hint: "The problem, who it is for, and anything already in place." },
-  talent: { name: "roles", label: "What kind of professional or team do you need?", hint: "Roles, key skills, seniority and anything unusual about the work." },
-  transformation: { name: "goal", label: "What needs to change?", hint: "The systems involved, the team you have today and the outcome you need." },
-  both: { name: "goal", label: "What are you trying to accomplish?", hint: "The business outcome, the system involved and the team you have today." },
+  consulting: { name: "goal", label: "What do you need to decide or plan?", hint: "The systems involved, the options you are weighing and the outcome you need." },
+  transformation: { name: "goal", label: "What needs to change?", hint: "The systems involved, what is in place today and the outcome you need." },
 };
 
 export function BusinessInquiryForm() {
@@ -484,14 +474,14 @@ export function BusinessInquiryForm() {
   const f = (name: string) => ({ name, prefix, error: errors[name] });
   const main = detailLabel[need];
   // Keep optional details open if a server error points inside them.
-  const detailFields = ["timeline", "budget", "industry", "headcount", "engagement", "location", "phone", "areas"];
+  const detailFields = ["timeline", "budget", "industry", "phone", "areas"];
   const detailsHaveError = detailFields.some((k) => errors[k]);
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="relative space-y-10" aria-label="Business inquiry">
       <fieldset>
         <legend className="mb-5 text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-extrabold tracking-[-0.03em] text-ink-950">What are you building?</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
           {needCards.map((c) => (
             <label key={c.value} className="cursor-pointer">
               <input
@@ -513,9 +503,9 @@ export function BusinessInquiryForm() {
           ))}
         </div>
         <p className="mt-4 text-sm text-ink-600">
-          Looking for your next role instead?{" "}
+          Interested in working at Syntax Flow?{" "}
           <Link href="/careers#join" className="font-semibold text-flow-700 underline underline-offset-4">
-            Join our talent network
+            See careers
           </Link>
         </p>
       </fieldset>
@@ -526,7 +516,7 @@ export function BusinessInquiryForm() {
         <TextArea key={main.name} {...f(main.name)} label={main.label} required hint={main.hint} />
         <div className="grid gap-6 sm:grid-cols-2">
           <TextField {...f("name")} label="Full name" required autoComplete="name" maxLength={limits.name} />
-          <TextField {...f("company")} label="Company" required={need === "talent"} autoComplete="organization" maxLength={limits.company} />
+          <TextField {...f("company")} label="Company" autoComplete="organization" maxLength={limits.company} />
           <TextField {...f("email")} label="Work email" required type="email" inputMode="email" autoComplete="email" maxLength={limits.email} />
           <TextField {...f("phone")} label="Phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={limits.phone} />
         </div>
@@ -542,14 +532,11 @@ export function BusinessInquiryForm() {
           </svg>
         </summary>
         <div className="space-y-6 px-5 pt-2">
-          {need !== "talent" && <ChoiceChips name="areas" legend="Which areas are involved?" options={areaOptions} prefix={prefix} />}
+          <ChoiceChips name="areas" legend="Which areas are involved?" options={areaOptions} prefix={prefix} />
           <div className="grid gap-6 sm:grid-cols-2">
             <SelectField {...f("timeline")} label="Timeline" options={timelineOptions} />
             {need === "technology" && <SelectField {...f("budget")} label="Budget range" options={budgetOptions} />}
             {need === "technology" && <TextField {...f("industry")} label="Industry" maxLength={limits.short} />}
-            {need !== "technology" && <SelectField {...f("headcount")} label="How many people?" options={headcountOptions} />}
-            {need === "talent" && <SelectField {...f("engagement")} label="Engagement type" options={hiringEngagementOptions} />}
-            {need === "talent" && <TextField {...f("location")} label="Work location" hint="City, region, or remote." maxLength={limits.short} />}
           </div>
         </div>
       </details>
@@ -560,9 +547,9 @@ export function BusinessInquiryForm() {
   );
 }
 
-/* ------------------------------------------------------- talent network */
+/* ---------------------------------------------------------------- careers */
 
-export function TalentNetworkForm() {
+export function CareersForm() {
   const prefix = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const { status, errors, onSubmit, reset, formRef, successRef, summaryRef } = useInquiry("candidate");
 
@@ -571,7 +558,7 @@ export function TalentNetworkForm() {
   const f = (name: string) => ({ name, prefix, error: errors[name] });
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative space-y-10" aria-label="Join our talent network">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative space-y-10" aria-label="Careers application">
       <ErrorSummary errors={errors} status={status} summaryRef={summaryRef} />
 
       <Group title="About you">
@@ -584,11 +571,10 @@ export function TalentNetworkForm() {
       </Group>
 
       <Group title="Your work">
-        <TextField {...f("roles")} label="Roles you are interested in" required hint="For example: backend engineer, cloud architect, QA lead." maxLength={limits.short * 2} />
+        <TextField {...f("roles")} label="Positions you are interested in" required hint="For example: backend engineer, cloud architect, QA lead." maxLength={limits.short * 2} />
         <TextArea {...f("skills")} label="Main skills" required rows={3} maxLength={limits.medium} hint="Languages, platforms, tools and certifications." />
         <div className="grid gap-6 sm:grid-cols-2">
           <SelectField {...f("workPreference")} label="Work preference" required options={workPreferenceOptions} />
-          <SelectField {...f("engagement")} label="Engagement" required options={candidateEngagementOptions} />
         </div>
         <TextField {...f("profileUrl")} label="LinkedIn, GitHub or portfolio link" type="url" inputMode="url" autoComplete="url" maxLength={300} hint="Must start with https://" />
         <TextArea {...f("message")} label="Anything else we should know?" rows={3} maxLength={limits.medium * 2} />
@@ -611,7 +597,7 @@ export function TalentNetworkForm() {
             <Link href="/privacy" className="font-semibold text-flow-700 underline underline-offset-4">
               privacy notice
             </Link>{" "}
-            and agree that Syntax Flow may store these details to contact me about relevant opportunities.
+            and agree that Syntax Flow may store these details to contact me about employment with Syntax Flow.
             <span className="ml-1 text-danger" aria-hidden="true">*</span>
           </span>
         </label>
@@ -623,7 +609,7 @@ export function TalentNetworkForm() {
       </div>
 
       <Honeypot />
-      <SubmitRow submitting={status.state === "submitting"} label="Join the network" />
+      <SubmitRow submitting={status.state === "submitting"} label="Send application" />
     </form>
   );
 }

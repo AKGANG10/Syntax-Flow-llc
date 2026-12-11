@@ -12,7 +12,6 @@ import type { FullConfig } from "@playwright/test";
 const routes = [
   "/",
   "/solutions/technology",
-  "/solutions/talent",
   "/solutions",
   "/solutions/transformation",
   "/platform",

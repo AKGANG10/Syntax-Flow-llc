@@ -9,45 +9,45 @@ import { engagementModels } from "@/content/capabilities";
 export const metadata: Metadata = {
   title: "IT Consulting and Digital Transformation",
   description:
-    "The right technology and the right people from one partner. Syntax Flow combines technology consulting and engineering with technical talent and dedicated teams.",
+    "Technology strategy, architecture and modernization from one partner. Syntax Flow turns business goals into a plan, then delivers it.",
   alternates: { canonical: "/solutions/transformation" },
 };
 
 const journey: JourneyStep[] = [
-  { title: "Business challenge", pillar: "both", text: "Start with the outcome the business needs, not with a technology or a headcount number." },
-  { title: "Technology strategy", pillar: "technology", text: "Decide what to build, buy, modernize or retire, and in what order." },
-  { title: "Solution architecture", pillar: "technology", text: "Design a system that is secure, maintainable and sized for real demand." },
-  { title: "Engineering", pillar: "both", text: "Our engineers build it, joined by specialists recruited for the skills the work needs." },
-  { title: "Technical talent", pillar: "talent", text: "Recruit the people who will own the platform: contract, permanent or a dedicated team." },
+  { title: "Business challenge", pillar: "consulting", text: "Start with the outcome the business needs, not with a technology." },
+  { title: "Technology strategy", pillar: "consulting", text: "Decide what to build, buy, modernize or retire, and in what order." },
+  { title: "Solution architecture", pillar: "both", text: "Design a system that is secure, maintainable and sized for real demand." },
+  { title: "Engineering", pillar: "technology", text: "Build it in small, reviewed, tested increments you can see working." },
+  { title: "Integration", pillar: "technology", text: "Connect it to the data, tools and workflows the business already runs." },
   { title: "Deployment", pillar: "technology", text: "Release through automated pipelines with monitoring and a rollback path." },
-  { title: "Operations", pillar: "both", text: "Run, support and improve the system, with knowledge transferred to your team." },
-  { title: "Scale", pillar: "both", text: "Grow capacity in the system and in the team at the same time." },
+  { title: "Operations", pillar: "both", text: "Run, monitor and improve the system, with knowledge transferred to your team." },
+  { title: "Scale", pillar: "both", text: "Grow the platform with demand while keeping cost under control." },
 ];
 
 const reasons = [
-  { title: "One accountable plan", text: "The roadmap and the hiring plan are written together, so the team you hire matches the system you are building." },
-  { title: "No handoff gap", text: "The people who designed the system help choose and onboard the people who will run it." },
+  { title: "One accountable plan", text: "Strategy, architecture and delivery are planned together, so the plan you approve is one that can be built." },
+  { title: "No handoff gap", text: "The team that designs the system also builds it, so nothing is lost between advice and delivery." },
   { title: "Knowledge that stays", text: "Documentation, training and continuity are part of the engagement, not an afterthought." },
-  { title: "Scale in both directions", text: "Add engineering capacity or new capabilities without starting a new vendor relationship." },
+  { title: "Room to grow", text: "Add capabilities, integrations or regions without starting a new vendor relationship." },
 ];
 
-const transformNeeds = ["Architecture", "Engineering", "Cloud", "Cybersecurity", "Project leadership", "Technical specialists"];
+const transformNeeds = ["Architecture", "Engineering", "Cloud", "Cybersecurity", "Data migration", "Delivery governance"];
 
-export default function TechnologyTalentPage() {
+export default function TransformationPage() {
   return (
     <>
       <PageHero
         eyebrow="IT Consulting · Transformation"
         title={
           <>
-            The right technology.
+            The right strategy.
             <br />
-            The right people.
+            The right technology.
             <br />
             <span className="text-flow-700">One strategic partner.</span>
           </>
         }
-        lead="Organizations rarely have just one problem. They need technology, and they need people capable of building and operating it. We solve both."
+        lead="Organizations rarely have just one problem. They need a clear plan, and they need technology built to carry it out. We deliver both."
         motifSeed={31}
       >
         <ButtonLink href="/contact?need=transformation">Transform With Us</ButtonLink>
@@ -58,7 +58,7 @@ export default function TechnologyTalentPage() {
 
       <Section tone="white" aria-labelledby="tt-challenges">
         <Container>
-          <SectionHeading id="tt-challenges" eyebrow="Two challenges" title="Most technology problems are also people problems." />
+          <SectionHeading id="tt-challenges" eyebrow="Two challenges" title="Most technology problems are also planning problems." />
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             <div className="rounded-[var(--radius-panel)] bg-flow-50 p-8 ring-1 ring-flow-100 sm:p-10">
               <PillarNode pillar="technology" className="size-5" />
@@ -66,15 +66,15 @@ export default function TechnologyTalentPage() {
               <p className="mt-2 leading-relaxed text-ink-600">A platform to build, a system to modernize, data to put to work, or an AI capability to add.</p>
             </div>
             <div className="rounded-[var(--radius-panel)] bg-ink-50 p-8 ring-1 ring-ink-100 sm:p-10">
-              <PillarNode pillar="talent" className="size-5" />
-              <h3 className="t-h3 mt-5 text-ink-950">2. You need people who can build and run it.</h3>
-              <p className="mt-2 leading-relaxed text-ink-600">Engineers, architects and specialists who are hard to find, and harder to find quickly.</p>
+              <PillarNode pillar="consulting" className="size-5" />
+              <h3 className="t-h3 mt-5 text-ink-950">2. You need a plan you can trust.</h3>
+              <p className="mt-2 leading-relaxed text-ink-600">What to modernize, build or buy, and in what order, decided with clear trade-offs.</p>
             </div>
           </div>
           <blockquote className="mt-14 max-w-4xl border-l-2 border-flow-500 pl-6 sm:pl-8">
             <p className="text-[clamp(1.35rem,1.1rem+1vw,2rem)] leading-snug font-semibold tracking-[-0.02em] text-ink-900">
-              Technology without the right people doesn&rsquo;t scale. Great people without the right technology can&rsquo;t reach their full
-              potential. <span className="text-flow-700">We bring both together.</span>
+              Technology without a clear strategy rarely delivers. A strategy without the engineering to carry it out stays on paper.{" "}
+              <span className="text-flow-700">We bring both together.</span>
             </p>
           </blockquote>
         </Container>
@@ -108,9 +108,9 @@ export default function TechnologyTalentPage() {
           <SectionHeading
             id="tt-map"
             tone="dark"
-            eyebrow="Technology × Talent × Outcomes"
-            title="Plan the system and the team together."
-            lead="Choose a technology to see the people it takes and the outcomes it supports."
+            eyebrow="Technology × Practices × Outcomes"
+            title="Plan the system and the outcome together."
+            lead="Choose a technology to see the work it takes and the outcomes it supports."
           />
           <div className="mt-14">
             <EcosystemMap />
@@ -120,7 +120,7 @@ export default function TechnologyTalentPage() {
 
       <Section tone="white" aria-labelledby="tt-ways">
         <Container>
-          <SectionHeading id="tt-ways" eyebrow="Three ways to work with us" title="Build, scale or transform." />
+          <SectionHeading id="tt-ways" eyebrow="Three ways to work with us" title="Build, run or transform." />
           <ul className="mt-12 grid gap-5 lg:grid-cols-3">
             {engagementModels.map((m, i) => (
               <li key={m.id} className={cx("flex flex-col rounded-[var(--radius-panel)] p-8", i === 2 ? "bg-ink-950 text-white" : "bg-paper ring-1 ring-ink-100")}>
@@ -152,7 +152,7 @@ export default function TechnologyTalentPage() {
               id="tt-transform"
               eyebrow="Example: Transform"
               title="Modernizing an existing platform."
-              lead="A company needs to modernize a platform that the business depends on. That takes more than engineers, and more than a plan. We can provide every part of it from one team."
+              lead="A company needs to modernize a platform that the business depends on. That takes more than code, and more than a plan. We can deliver every part of it."
             />
             <p className="mt-6 text-sm text-ink-500">Illustrative example of the engagement model. Not a client case study.</p>
           </div>
@@ -169,7 +169,7 @@ export default function TechnologyTalentPage() {
 
       <Section tone="white" aria-labelledby="tt-why">
         <Container>
-          <SectionHeading id="tt-why" eyebrow="Why one partner" title="What changes when technology and talent share a plan." />
+          <SectionHeading id="tt-why" eyebrow="Why one partner" title="What changes when strategy and delivery share a plan." />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map((r) => (
               <li key={r.title} className="reveal rounded-[var(--radius-card)] bg-paper p-6 ring-1 ring-ink-100">
@@ -183,7 +183,7 @@ export default function TechnologyTalentPage() {
 
       <CtaBand
         title="What are you trying to accomplish?"
-        lead="Describe the outcome. We will map the technology and the team it takes."
+        lead="Describe the outcome. We will map the technology and the plan it takes."
         actions={[
           { label: "Transform With Us", href: "/contact?need=transformation" },
           { label: "Talk to an Expert", href: "/contact" },

@@ -6,16 +6,16 @@ import { company, formattedAddress } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Company",
-  description: "Syntax Flow LLC is a technology and talent solutions company headquartered in Dallas, Texas.",
+  description: "Syntax Flow LLC is an IT services and IT consulting company headquartered in Dallas, Texas.",
   alternates: { canonical: "/company" },
 };
 
 /** Principles supplied in the redesign brief (2026-11-18). */
 const principles = [
-  { title: "Build with purpose", text: "Every system and every hire starts from the outcome it has to deliver." },
+  { title: "Build with purpose", text: "Every system and every engagement starts from the outcome it has to deliver." },
   { title: "Move with intelligence", text: "Decisions grounded in evidence, engineering judgment and honest trade-offs." },
-  { title: "Design for scale", text: "Architecture, processes and teams that can grow without starting over." },
-  { title: "People first", text: "For clients, candidates and our own team: respect, clarity and follow-through." },
+  { title: "Design for scale", text: "Architecture and processes that can grow without starting over." },
+  { title: "People first", text: "For clients, partners and our own team: respect, clarity and follow-through." },
   { title: "Engineer for tomorrow", text: "Secure, maintainable work that is still an asset years from now." },
 ];
 
@@ -25,7 +25,7 @@ export default function CompanyPage() {
       <PageHero
         eyebrow="Company"
         title="One company. Two connected capabilities."
-        lead="Syntax Flow operates where technology and talent meet. We help organizations turn ambitious ideas into measurable outcomes, with the systems and the people to make them real."
+        lead="Syntax Flow brings IT services and IT consulting together. We turn ambitious ideas into working systems, from the first strategy session to the platform in production."
         motifSeed={61}
       >
         <ButtonLink href="/contact">Start a Conversation</ButtonLink>
@@ -40,11 +40,11 @@ export default function CompanyPage() {
             <SectionHeading
               id="company-about"
               eyebrow="About"
-              title="A strategic technology and talent partner."
-              lead="We are an IT services and IT consulting company, not a generic outsourcing firm. Clients come to us with a business or technology challenge and receive consulting, a technology solution, skilled technical talent, a dedicated team, or the combination their situation needs."
+              title="A strategic technology partner."
+              lead="We are an IT services and IT consulting company. Clients come to us with a business or technology challenge and receive consulting, a technology solution, or both, from one accountable partner."
             />
             <p className="mt-6 leading-relaxed text-ink-600">
-              Our name says what we do. Many strands of technology and people, converging where the work happens and moving forward together.
+              Our name says what we do. Many strands of technology, converging where the work happens and moving forward together.
             </p>
           </div>
           <div className="rounded-[var(--radius-panel)] bg-paper p-8 ring-1 ring-ink-100 sm:p-12">
@@ -91,17 +91,17 @@ export default function CompanyPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <div>
-              <SectionHeading id="company-culture" eyebrow="Culture" title="Built by technologists and recruiters, side by side." />
+              <SectionHeading id="company-culture" eyebrow="Culture" title="Built by engineers and consultants, side by side." />
               <ContentPending
                 className="mt-10"
                 title="Culture and team story"
-                note="Supply the team's real working culture: how technology and talent teams collaborate, where people work, and what it is like to join."
+                note="Supply the team's real working culture: how engineering and consulting teams collaborate, where people work, and what it is like to join."
               />
               <ContentPending className="mt-4" title="Company timeline" note="Founding date and verified milestones, in order. Nothing is shown until real dates are supplied." />
             </div>
             <div className="grid grid-cols-5 gap-4">
               <PhotoFrame name="office" fallback="managed" className="col-span-5 aspect-[16/10] rounded-[2.5rem_0.75rem_2.5rem_2.5rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
-              <PhotoFrame name="colleagues" fallback="talent" className="col-span-3 aspect-[4/3]" sizes="(min-width: 1024px) 27vw, 60vw" />
+              <PhotoFrame name="colleagues" fallback="transformation" className="col-span-3 aspect-[4/3]" sizes="(min-width: 1024px) 27vw, 60vw" />
               <div aria-hidden="true" className="col-span-2 flex items-center justify-center rounded-[var(--radius-frame)] bg-ink-950">
                 <span className="size-12 rounded-full border-[6px] border-white bg-flow-500" />
               </div>
@@ -133,7 +133,7 @@ export default function CompanyPage() {
         title="Build what's next with us."
         actions={[
           { label: "Start a Conversation", href: "/contact" },
-          { label: "Join Our Network", href: "/careers#join" },
+          { label: "Careers", href: "/careers" },
         ]}
       />
     </>

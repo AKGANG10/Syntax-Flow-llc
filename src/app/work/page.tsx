@@ -4,7 +4,7 @@ import { Container, CtaBand, PageHero, Section, SectionHeading } from "@/compone
 
 export const metadata: Metadata = {
   title: "Work: Case Studies",
-  description: "Technology projects and talent success stories from Syntax Flow, published only with client permission and verified results.",
+  description: "IT services and IT consulting case studies from Syntax Flow, published only with client permission and verified results.",
   alternates: { canonical: "/work" },
 };
 
@@ -12,8 +12,8 @@ const format = ["Client / industry", "Challenge", "Solution", "Impact", "Technol
 
 const slots = [
   { kind: "Technology project", pillar: "technology" as const, note: "An approved project with verified results." },
-  { kind: "Talent success story", pillar: "talent" as const, note: "An approved placement with real time-to-fill, quality and retention figures." },
-  { kind: "Technology + Talent engagement", pillar: "both" as const, note: "An approved engagement where Syntax Flow built the solution and staffed the team." },
+  { kind: "Consulting engagement", pillar: "consulting" as const, note: "An approved strategy or architecture engagement with the decisions it led to." },
+  { kind: "Transformation program", pillar: "both" as const, note: "An approved engagement where Syntax Flow planned the change and built the solution." },
 ];
 
 export default function WorkPage() {
@@ -80,7 +80,7 @@ export default function WorkPage() {
         title="Have a challenge worth writing about?"
         actions={[
           { label: "Start a Conversation", href: "/contact" },
-          { label: "Find Talent", href: "/contact?need=talent" },
+          { label: "Talk to a Consultant", href: "/contact?need=consulting" },
         ]}
       />
     </>

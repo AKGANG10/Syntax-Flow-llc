@@ -6,7 +6,7 @@ import { useScrollProgress } from "@/lib/motion";
 import { PillarNode } from "./journey";
 import { Container, Eyebrow, cx } from "./ui";
 
-const pillarLabel = { technology: "Technology leads", talent: "Talent leads", both: "Technology + Talent" } as const;
+const pillarLabel = { technology: "Technology leads", consulting: "Consulting leads", both: "Technology + consulting" } as const;
 
 /**
  * Signature section. Desktop: the section pins while six steps advance with

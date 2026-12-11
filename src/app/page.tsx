@@ -10,7 +10,6 @@ import { NeedCards } from "@/components/need-cards";
 import { PhotoFrame } from "@/components/photo-frame";
 import { ServicePillars } from "@/components/service-pillars";
 import { SolutionsGrid } from "@/components/solutions-grid";
-import { TalentEquation, TalentNetwork } from "@/components/talent-network";
 import { TheFlow } from "@/components/the-flow";
 import { ButtonLink, Container, CtaBand, Eyebrow, Section, SectionHeading, TextLink } from "@/components/ui";
 import { flowSteps, solutions, type VizKind } from "@/content/capabilities";
@@ -27,7 +26,7 @@ const stepMedia: { key: MediaKey; viz: VizKind }[] = [
   { key: "discover", viz: "data" },
   { key: "design", viz: "software" },
   { key: "build", viz: "ai" },
-  { key: "connect", viz: "talent" },
+  { key: "connect", viz: "software" },
   { key: "scale", viz: "cloud" },
   { key: "transform", viz: "transformation" },
 ];
@@ -57,10 +56,10 @@ export default function HomePage() {
             </div>
             <WordReveal as="h1" text="Build what’s next." className="t-display mt-6 block text-ink-950" delay={150} />
             <p className="fade-up mt-6 text-[clamp(1.25rem,1.05rem+0.9vw,1.75rem)] font-semibold tracking-[-0.02em] text-ink-800" style={{ ["--d" as string]: "520ms" }}>
-              Technology. Talent. <span className="text-flow-700">Transformation.</span>
+              Technology. Consulting. <span className="text-flow-700">Transformation.</span>
             </p>
             <p className="fade-up t-lead mt-5 max-w-xl text-ink-600" style={{ ["--d" as string]: "640ms" }}>
-              An IT services and IT consulting company. We help ambitious organizations build, modernize and scale with intelligent technology and exceptional technical talent.
+              An IT services and IT consulting company. We design, build, modernize and run intelligent technology for ambitious organizations.
             </p>
             <div className="fade-up mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "760ms" }}>
               <Magnetic>
@@ -72,12 +71,6 @@ export default function HomePage() {
                 </ButtonLink>
               </Magnetic>
             </div>
-            <p className="fade-up mt-8 text-sm text-ink-600" style={{ ["--d" as string]: "880ms" }}>
-              Looking for your next role?{" "}
-              <Link href="/careers#join" className="font-semibold text-flow-700 underline decoration-flow-300 underline-offset-4 hover:decoration-flow-700">
-                Join our talent network
-              </Link>
-            </p>
           </div>
         </Container>
       </section>
@@ -95,7 +88,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* WHAT WE DO: IT services, IT consulting, talent solutions */}
+      {/* WHAT WE DO: IT services and IT consulting */}
       <ServicePillars
         id="home-what"
         tone="white"
@@ -106,7 +99,7 @@ export default function HomePage() {
       <Section aria-label="What we believe">
         <Container>
           <p className="scrub-text max-w-5xl text-[clamp(1.9rem,1.2rem+3vw,4rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-ink-950">
-            Technology needs people. People need the right technology. Syntax Flow connects both, from the first question to the team that runs it.
+            Good technology starts with a clear plan. Syntax Flow carries it from the first question to the system that runs your business.
           </p>
         </Container>
       </Section>
@@ -124,7 +117,7 @@ export default function HomePage() {
         <div aria-hidden="true" className="bg-grid mask-fade-y pointer-events-none absolute inset-0 opacity-60" />
         <Container className="relative">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading id="home-solutions" eyebrow="Solutions" title="Eight capabilities. One connected partner." lead="Open any card to see what is inside. Each one can be delivered by our engineers, by specialists our recruiters find, or both." />
+            <SectionHeading id="home-solutions" eyebrow="Solutions" title="Eight capabilities. One connected partner." lead="Open any card to see what is inside. Each one can be delivered on its own or as part of one engagement." />
             <div className="shrink-0">
               <TextLink href="/solutions">All solutions</TextLink>
             </div>
@@ -144,15 +137,15 @@ export default function HomePage() {
           <div>
             <SectionHeading
               id="home-human"
-              eyebrow="People and practice"
+              eyebrow="How we work"
               title="Behind every system is a team that knows it."
-              lead="Our engineers and our recruiters plan together. The people who design a platform help choose the people who will run it, so knowledge stays where the work is."
+              lead="The engineers who design a platform also build and document it, so the knowledge stays with the system and with you."
             />
             <ul className="mt-10 grid gap-4 sm:grid-cols-2">
               {[
                 ["Engineering judgment", "Architecture, security and delivery decisions made by practitioners."],
-                ["Recruiting depth", "Candidates assessed against the real requirements of the role."],
-                ["One plan", "The roadmap and the hiring plan are written together."],
+                ["Security by default", "Access control, data protection and testing in every release."],
+                ["One plan", "Strategy, architecture and delivery are planned together."],
                 ["Knowledge that stays", "Documentation and handover are part of every engagement."],
               ].map(([t, d]) => (
                 <li key={t} className="rounded-[var(--radius-card)] bg-paper p-5 ring-1 ring-ink-100">
@@ -164,39 +157,11 @@ export default function HomePage() {
           </div>
           <div className="relative grid grid-cols-6 grid-rows-6 gap-4 [aspect-ratio:1/1.02] max-sm:[aspect-ratio:1/1.2]">
             <PhotoFrame name="typing" fallback="software" className="col-span-4 row-span-4 rounded-[2.5rem_0.75rem_2.5rem_2.5rem]" sizes="(min-width: 1024px) 34vw, 66vw" />
-            <PhotoFrame name="connect" fallback="talent" className="col-span-2 col-start-5 row-span-3 row-start-2" sizes="(min-width: 1024px) 17vw, 33vw" />
+            <PhotoFrame name="connect" fallback="software" className="col-span-2 col-start-5 row-span-3 row-start-2" sizes="(min-width: 1024px) 17vw, 33vw" />
             <PhotoFrame name="technician" fallback="cloud" className="col-span-3 col-start-3 row-span-2 row-start-5 rounded-[0.75rem_2.5rem_2.5rem_2.5rem]" sizes="(min-width: 1024px) 25vw, 50vw" />
             <div aria-hidden="true" className="col-span-2 col-start-1 row-span-2 row-start-5 flex items-center justify-center rounded-[var(--radius-frame)] bg-ink-950">
               <span className="size-10 rounded-full border-[5px] border-white bg-flow-500" />
             </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* TALENT: people flow */}
-      <Section tone="ink" aria-labelledby="home-talent" className="noise overflow-hidden">
-        <div aria-hidden="true" className="bg-grid-dark mask-fade-y pointer-events-none absolute inset-0" />
-        <Container className="relative">
-          <Eyebrow tone="dark">Talent</Eyebrow>
-          <h2 id="home-talent" className="sr-only">
-            Technology plus people equals transformation
-          </h2>
-          <div className="mt-6">
-            <TalentEquation />
-          </div>
-          <p className="t-lead mt-6 max-w-2xl text-ink-300">
-            Every system needs people who can build it, run it and improve it. Explore the roles we recruit and the teams we assemble.
-          </p>
-          <div className="mt-14">
-            <TalentNetwork />
-          </div>
-          <div className="mt-12 flex flex-wrap gap-3">
-            <ButtonLink href="/contact?need=talent" variant="invert">
-              Find Talent
-            </ButtonLink>
-            <ButtonLink href="/careers" variant="outline-invert">
-              Join Our Network
-            </ButtonLink>
           </div>
         </Container>
       </Section>
@@ -254,10 +219,10 @@ export default function HomePage() {
 
       <CtaBand
         title="Tell us what you need to build."
-        lead="Technology, talent or both. Start with a short conversation and we will point you to the right team."
+        lead="Technology, consulting or both. Start with a short conversation and we will point you to the right team."
         actions={[
           { label: "Start a Conversation", href: "/contact" },
-          { label: "Find Talent", href: "/contact?need=talent" },
+          { label: "Talk to a Consultant", href: "/contact?need=consulting" },
         ]}
       />
     </>

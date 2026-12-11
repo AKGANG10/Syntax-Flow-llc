@@ -20,12 +20,12 @@ const delivery = [
   { title: "Engineer", text: "Small, reviewed, tested increments you can see working, rather than a big reveal at the end." },
   { title: "Secure", text: "Access control, data protection and dependency hygiene are part of the design, not a final checklist." },
   { title: "Deploy", text: "Automated pipelines, separate environments and a rollback path for every release." },
-  { title: "Operate", text: "Monitoring, maintenance and the people to keep improving it, from our team or yours." },
+  { title: "Operate", text: "Monitoring, maintenance and continuous improvement after launch, documented so nothing depends on memory." },
 ];
 
 const models = [
   { title: "Project delivery", text: "A defined outcome, delivered end to end by a Syntax Flow team." },
-  { title: "Team extension", text: "Our engineers work inside your team, on your roadmap and your tools." },
+  { title: "Managed services", text: "We monitor, maintain and improve the system after launch." },
   { title: "Advisory", text: "Architecture, security and modernization guidance before you commit to a build." },
 ];
 
@@ -35,7 +35,7 @@ export default function TechnologyPage() {
       <PageHero
         eyebrow="IT Services"
         title="Technology built to last beyond launch."
-        lead="We help organizations build, modernize and scale digital systems, from AI and data platforms to cloud infrastructure and secure enterprise software."
+        lead="We build, modernize and scale digital systems for organizations, from AI and data platforms to cloud infrastructure and secure enterprise software."
         motifSeed={11}
       >
         <ButtonLink href="/contact?need=technology">Build With Us</ButtonLink>
@@ -113,7 +113,7 @@ export default function TechnologyPage() {
             id="tech-models"
             eyebrow="Engagement models"
             title="Work with us the way your organization works."
-            lead="Need people to run what we build, or to join your team while we build it? Our talent division works alongside every technology engagement."
+            lead="Choose a defined project, ongoing managed services, or advice before you commit to a build."
           />
           <div>
             <ul className="space-y-4">
@@ -125,7 +125,7 @@ export default function TechnologyPage() {
               ))}
             </ul>
             <div className="mt-6">
-              <TextLink href="/solutions/talent">Explore talent solutions</TextLink>
+              <TextLink href="/solutions/transformation">Explore IT consulting</TextLink>
             </div>
           </div>
         </Container>
@@ -136,7 +136,7 @@ export default function TechnologyPage() {
         lead="Tell us about the problem. We will come back with questions, not a sales deck."
         actions={[
           { label: "Build With Us", href: "/contact?need=technology" },
-          { label: "Talk to an Expert", href: "/contact?need=both" },
+          { label: "Talk to a Consultant", href: "/contact?need=consulting" },
         ]}
       />
     </>

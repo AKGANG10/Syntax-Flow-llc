@@ -3,9 +3,6 @@ import { z } from "zod";
 import {
   areaOptions,
   budgetOptions,
-  candidateEngagementOptions,
-  headcountOptions,
-  hiringEngagementOptions,
   limits,
   timelineOptions,
   values,
@@ -39,11 +36,10 @@ const meta = {
   elapsedMs: z.number().int().nonnegative().max(1000 * 60 * 60 * 24),
 };
 
-// Business inquiries: the core question, name and email are required (plus
-// company for talent). Everything else is optional detail that helps routing.
+// Business inquiries: the core question, name and email are required.
+// Everything else is optional detail that helps routing.
 const areas = z.array(z.enum(values(areaOptions))).max(areaOptions.length).optional().default([]);
 const timeline = z.enum(values(timelineOptions), "Choose a timeline from the list.").optional();
-const headcount = z.enum(values(headcountOptions), "Choose how many people from the list.").optional();
 
 const technology = z.object({
   kind: z.literal("technology"),
@@ -57,19 +53,7 @@ const technology = z.object({
   industry: optionalText(limits.short),
 });
 
-const talent = z.object({
-  kind: z.literal("talent"),
-  ...contact,
-  ...meta,
-  company: text(limits.company, "Enter your company name."),
-  roles: detail("Describe the role or team you need (at least 10 characters)."),
-  headcount,
-  engagement: z.enum(values(hiringEngagementOptions), "Choose an engagement type from the list.").optional(),
-  location: optionalText(limits.short),
-  timeline,
-});
-
-const combined = <K extends "both" | "transformation">(kind: K) =>
+const combined = <K extends "consulting" | "transformation">(kind: K) =>
   z.object({
     kind: z.literal(kind),
     ...contact,
@@ -77,11 +61,10 @@ const combined = <K extends "both" | "transformation">(kind: K) =>
     company: optionalText(limits.company),
     goal: detail("Tell us what you are trying to accomplish (at least 10 characters)."),
     areas,
-    headcount,
     timeline,
   });
 
-const both = combined("both");
+const consulting = combined("consulting");
 const transformation = combined("transformation");
 
 const httpsUrl = z
@@ -105,13 +88,12 @@ const candidate = z.object({
   roles: text(limits.short * 2, "Tell us which roles you are interested in."),
   skills: text(limits.medium, "List your main skills."),
   workPreference: z.enum(values(workPreferenceOptions), "Choose a work preference."),
-  engagement: z.enum(values(candidateEngagementOptions), "Choose an engagement type."),
   profileUrl: httpsUrl.optional().default(""),
   message: optionalText(limits.medium * 2),
   consent: z.literal(true, "Please confirm you have read the privacy notice."),
 });
 
-export const inquirySchema = z.discriminatedUnion("kind", [technology, talent, transformation, both, candidate]);
+export const inquirySchema = z.discriminatedUnion("kind", [technology, consulting, transformation, candidate]);
 export type Inquiry = z.infer<typeof inquirySchema>;
 
 /** Flatten zod issues to { field: firstMessage } for the client. */

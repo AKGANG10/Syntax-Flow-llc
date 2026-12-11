@@ -4,7 +4,7 @@ import { company } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Trust & Security",
-  description: "How Syntax Flow protects this website and the information clients and candidates share with us.",
+  description: "How Syntax Flow protects this website and the information clients and applicants share with us.",
   alternates: { canonical: "/trust" },
 };
 
@@ -27,7 +27,7 @@ export default function TrustPage() {
       <PageHero
         eyebrow="Trust & Security"
         title="Security is part of the architecture."
-        lead="Clients trust us with their systems and candidates trust us with their careers. Here is exactly how this website protects the information you share, with nothing overstated."
+        lead="Clients trust us with their systems. Here is exactly how this website protects the information you share, with nothing overstated."
         motifSeed={97}
       />
 
@@ -52,12 +52,12 @@ export default function TrustPage() {
             id="trust-data"
             eyebrow="Your information"
             title="We collect only what we need to respond."
-            lead="Business inquiries ask about the work and how to reach you. Talent network sign-ups ask about your skills and preferences. We do not accept resumes or identity documents through this website."
+            lead="Business inquiries ask about the work and how to reach you. Careers applications ask about your skills and preferences. We do not accept resumes or identity documents through this website."
           />
           <div className="space-y-4">
             <ContentPending
               title="Data handling and retention policy"
-              note="Supply how long inquiries and candidate profiles are kept, who can access them internally, and how deletion requests are handled."
+              note="Supply how long inquiries and careers applications are kept, who can access them internally, and how deletion requests are handled."
             />
             <ContentPending
               title="Certifications and compliance"

@@ -7,7 +7,7 @@ import { demoLabel } from "@/content/demo-data";
 export const metadata: Metadata = {
   title: "Digital Command Center (Interactive Demo)",
   description:
-    "An interactive concept experience with sample data: how Syntax Flow brings systems, data, AI and people into one view. We design and build platforms like this for clients.",
+    "An interactive concept experience with sample data: how Syntax Flow brings systems, data, AI and security into one view. We design and build platforms like this for clients.",
   alternates: { canonical: "/platform" },
 };
 
@@ -18,9 +18,9 @@ const shows = [
     viz: "managed" as const,
   },
   {
-    title: "Talent intelligence",
-    text: "Pipeline, skills coverage and matching views like these help hiring teams see where the gaps are.",
-    viz: "talent" as const,
+    title: "Security operations",
+    text: "Findings, control coverage and remediation views like these show where a system is exposed and what to fix first.",
+    viz: "security" as const,
   },
   {
     title: "AI with human review",
@@ -43,7 +43,7 @@ export default function PlatformPage() {
             Syntax Flow Digital Command Center.
           </h1>
           <p className="fade-up t-lead mt-6 max-w-2xl text-ink-300" style={{ ["--d" as string]: "200ms" }}>
-            One view of technology, data, AI and people. Explore every module below. This is an interactive demo with sample data: it shows the kind of platform we build, not a
+            One view of technology, data, AI and security. Explore every module below. This is an interactive demo with sample data: it shows the kind of platform we build, not a
             product we sell or live client systems.
           </p>
           <p className="fade-up mt-6 inline-flex rounded-full bg-signal-400/12 px-3 py-1.5 font-mono text-[0.65rem] tracking-[0.14em] text-signal-300 uppercase ring-1 ring-signal-400/30" style={{ ["--d" as string]: "300ms" }}>
@@ -75,10 +75,10 @@ export default function PlatformPage() {
 
       <CtaBand
         title="Want a command center for your organization?"
-        lead="We design and build data platforms, dashboards and the teams to run them."
+        lead="We design, build and run data platforms and dashboards like this one."
         actions={[
           { label: "Build With Us", href: "/contact?need=technology" },
-          { label: "Talk to an Expert", href: "/contact?need=both" },
+          { label: "Talk to a Consultant", href: "/contact?need=consulting" },
         ]}
       />
     </>

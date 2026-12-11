@@ -19,7 +19,7 @@ const args = process.argv.slice(2).filter((a) => a !== "--tour");
 const outDir = path.resolve(args[0] ?? "screenshots");
 const routes = args.slice(1).length
   ? args.slice(1)
-  : ["/", "/solutions/technology", "/solutions/talent", "/solutions/technology-talent", "/industries", "/work", "/company", "/careers", "/trust", "/contact", "/privacy"];
+  : ["/", "/solutions", "/solutions/technology", "/solutions/transformation", "/platform", "/industries", "/work", "/company", "/careers", "/trust", "/contact", "/privacy"];
 const port = 3200;
 const base = `http://localhost:${port}`;
 const channel = process.env.PW_CHANNEL ?? "msedge";

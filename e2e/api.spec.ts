@@ -15,13 +15,12 @@ const nextIp = () => `10.${octet()}.${octet()}.${octet()}`;
 
 function valid(overrides: Record<string, unknown> = {}) {
   return {
-    kind: "talent",
+    kind: "consulting",
     name: "API Tester",
     email: "api.tester@example.com",
     company: "Example Co",
-    roles: "Two senior backend engineers with Kubernetes experience",
-    headcount: "2-5",
-    engagement: "contract",
+    goal: "Decide whether to modernize or replace our order platform",
+    areas: ["cloud"],
     timeline: "asap",
     elapsedMs: 9000,
     hp: "",
@@ -54,7 +53,7 @@ test("accepts a transformation inquiry with only the core fields", async ({ requ
     kind: "transformation",
     name: "Core Only",
     email: `core-${Date.now()}@example.com`,
-    goal: "Modernize our order platform and the team that runs it.",
+    goal: "Modernize our order platform and the integrations around it.",
     elapsedMs: 9000,
   });
   expect(res.status()).toBe(201);
@@ -76,7 +75,7 @@ test("rejects non-JSON content", async ({ request }) => {
 });
 
 test("rejects oversized payloads", async ({ request }) => {
-  const res = await post(request, valid({ roles: "x".repeat(20_000) }));
+  const res = await post(request, valid({ goal: "x".repeat(20_000) }));
   expect(res.status()).toBe(413);
 });
 
@@ -87,19 +86,19 @@ test("rejects malformed JSON", async ({ request }) => {
 });
 
 test("returns field errors for invalid input", async ({ request }) => {
-  const res = await post(request, valid({ email: "not-an-email", roles: "short", headcount: "lots" }));
+  const res = await post(request, valid({ email: "not-an-email", goal: "short", timeline: "lots" }));
   expect(res.status()).toBe(400);
   const body = await res.json();
   expect(body.error).toBe("validation");
-  expect(Object.keys(body.fields)).toEqual(expect.arrayContaining(["email", "roles", "headcount"]));
+  expect(Object.keys(body.fields)).toEqual(expect.arrayContaining(["email", "goal", "timeline"]));
 });
 
 test("missing required fields get plain-language messages", async ({ request }) => {
   // Found on production: absent fields used to return zod's raw "expected string" text.
-  const res = await post(request, { kind: "talent", elapsedMs: 9000 });
+  const res = await post(request, { kind: "technology", elapsedMs: 9000 });
   expect(res.status()).toBe(400);
   const { fields } = await res.json();
-  expect(fields).toMatchObject({ name: "Enter your name.", email: "Enter a valid email address.", company: "Enter your company name." });
+  expect(fields).toMatchObject({ name: "Enter your name.", email: "Enter a valid email address.", project: "Tell us a little about what you are building (at least 10 characters)." });
   for (const message of Object.values(fields) as string[]) expect(message).not.toMatch(/Invalid input|expected/i);
 });
 
@@ -108,7 +107,14 @@ test("rejects unknown inquiry kinds", async ({ request }) => {
   expect(res.status()).toBe(400);
 });
 
-test("candidate sign-up requires consent and an https link", async ({ request }) => {
+test("withdrawn talent and combined kinds are refused", async ({ request }) => {
+  for (const kind of ["talent", "both"]) {
+    const res = await post(request, valid({ kind, email: `gone-${kind}-${Date.now()}@example.com` }));
+    expect(res.status()).toBe(400);
+  }
+});
+
+test("careers application requires consent and an https link", async ({ request }) => {
   const base = {
     kind: "candidate",
     name: "C",
@@ -117,7 +123,6 @@ test("candidate sign-up requires consent and an https link", async ({ request })
     roles: "QA engineer",
     skills: "Playwright",
     workPreference: "remote",
-    engagement: "contract",
     elapsedMs: 9000,
   };
   const res = await post(request, { ...base, profileUrl: "javascript:alert(1)", consent: false });

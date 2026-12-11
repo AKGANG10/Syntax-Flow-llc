@@ -5,8 +5,8 @@ import { ArrowIcon, Container, Eyebrow, cx } from "./ui";
 
 /**
  * Says plainly what kind of company Syntax Flow is: an IT services and IT
- * consulting company, with talent solutions as one of its services (owner
- * direction, 2026-12-02: no "staffing" or "recruitment firm" wording).
+ * consulting company (owner direction, 2026-12-11: no staffing, talent or
+ * recruiting services anywhere on the site).
  * Used on the home and solutions pages.
  */
 const pillars = [
@@ -21,18 +21,10 @@ const pillars = [
   {
     name: "IT Consulting",
     lead: "Strategy, architecture and transformation advice you can act on.",
-    items: ["Technology strategy and roadmaps", "Solution and cloud architecture", "Modernization and digital transformation", "Security and compliance advisory", "Delivery and program leadership"],
+    items: ["Technology strategy and roadmaps", "Solution and cloud architecture", "Modernization and digital transformation", "Security and compliance advisory", "Program and delivery governance"],
     href: "/solutions/transformation",
     cta: "Explore IT consulting",
-    pillar: "both" as const,
-  },
-  {
-    name: "Talent Solutions",
-    lead: "Technical recruiting and dedicated teams for the work we deliver and the teams you run.",
-    items: ["Contract and contract-to-hire", "Direct hire and executive search", "Dedicated engineering teams", "Cloud, data, AI and security specialists", "Technical workforce planning"],
-    href: "/solutions/talent",
-    cta: "Explore talent solutions",
-    pillar: "talent" as const,
+    pillar: "consulting" as const,
   },
 ];
 
@@ -57,10 +49,10 @@ export function ServicePillars({
           <H id={id} className="t-h2 mt-4 text-ink-950">
             An IT services and IT consulting company.
           </H>
-          <p className="t-lead mt-5 text-ink-600">One partner for the systems you need and the technical people who build and run them, headquartered in Dallas, Texas.</p>
+          <p className="t-lead mt-5 text-ink-600">One partner from strategy to delivery and ongoing operations, headquartered in Dallas, Texas.</p>
         </div>
         {image ? <div className="mt-12">{image}</div> : null}
-        <ul className={cx("grid gap-5 lg:grid-cols-3", image ? "mt-8" : "mt-14")}>
+        <ul className={cx("grid gap-5 lg:grid-cols-2", image ? "mt-8" : "mt-14")}>
           {pillars.map((p) => (
             <li key={p.name}>
               <Link

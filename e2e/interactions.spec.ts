@@ -21,9 +21,9 @@ test.describe("navigation", () => {
     test.skip(isMobile, "desktop navigation");
     await page.goto("/");
     await page.getByRole("button", { name: /^Solutions/ }).click();
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^Talent/ }).click();
-    await expect(page).toHaveURL(/\/solutions\/talent$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find the people who can build it.");
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^Technology/ }).click();
+    await expect(page).toHaveURL(/\/solutions\/technology$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Technology built to last beyond launch.");
     await expect(page.getByRole("button", { name: /^Solutions/ })).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -77,14 +77,6 @@ test.describe("experience", () => {
     await expect(page.getByRole("link", { name: "Explore Cybersecurity" })).toBeHidden();
   });
 
-  test("talent network responds to role selection", async ({ page }) => {
-    await page.goto("/");
-    const role = page.getByRole("button", { name: "Data Engineers" });
-    await role.click();
-    await expect(role).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByText(/pipelines and platforms that analytics and AI depend on/)).toBeVisible();
-  });
-
   test("the flow advances with scroll navigation", async ({ page, isMobile }) => {
     test.skip(isMobile, "pinned desktop interaction");
     await page.goto("/");
@@ -108,20 +100,28 @@ test.describe("experience", () => {
     await expect(page).toHaveURL(/\/industries#healthcare$/);
   });
 
-  test("ecosystem map highlights people and outcomes", async ({ page }) => {
+  test("ecosystem map highlights practices and outcomes", async ({ page }) => {
     await page.goto("/solutions/transformation");
     const cloud = page.getByRole("button", { name: "Cloud", exact: true });
     await cloud.click();
     await expect(cloud).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByText(/needs cloud experts/)).toBeVisible();
+    await expect(page.getByText(/takes architecture, engineering, security review and cloud operations/)).toBeVisible();
   });
 });
 
 test.describe("business inquiry form", () => {
   test("preselects the path from the URL", async ({ page }) => {
-    await page.goto("/contact?need=talent");
-    await expect(page.getByRole("radio", { name: /^Talent/ })).toBeChecked();
-    await expect(page.getByLabel(/What kind of professional or team do you need/)).toBeVisible();
+    await page.goto("/contact?need=consulting");
+    await expect(page.getByRole("radio", { name: /^Consulting/ })).toBeChecked();
+    await expect(page.getByLabel(/What do you need to decide or plan/)).toBeVisible();
+  });
+
+  test("withdrawn paths in old links fall back to technology", async ({ page }) => {
+    for (const need of ["talent", "both"]) {
+      await page.goto(`/contact?need=${need}`);
+      await expect(page.getByRole("radio", { name: /^Technology/ })).toBeChecked();
+      await expect(page.getByRole("radio")).toHaveCount(3);
+    }
   });
 
   test("switching path updates fields and URL", async ({ page }) => {
@@ -132,9 +132,9 @@ test.describe("business inquiry form", () => {
     await expect(page.getByRole("radio", { name: /^Transformation/ })).toBeChecked();
     await expect(page.getByLabel(/What needs to change/)).toBeVisible();
     await expect(page).toHaveURL(/need=transformation/);
-    await form.locator("label").filter({ hasText: "Technology + Talent" }).click();
-    await expect(page.getByLabel(/What are you trying to accomplish/)).toBeVisible();
-    await expect(page).toHaveURL(/need=both/);
+    await form.locator("label").filter({ hasText: "Consulting" }).click();
+    await expect(page.getByLabel(/What do you need to decide or plan/)).toBeVisible();
+    await expect(page).toHaveURL(/need=consulting/);
   });
 
   test("empty submit shows errors and focuses the first invalid field", async ({ page }) => {
@@ -168,25 +168,24 @@ test.describe("business inquiry form", () => {
   });
 });
 
-test.describe("talent network form", () => {
+test.describe("careers form", () => {
   test("requires consent and succeeds once given", async ({ page }, info) => {
     await page.goto("/careers#join");
     await page.getByLabel(/Full name/).fill("Candidate Example");
     await page.getByLabel(/^Email/).fill(`candidate+${info.project.name}-${Date.now()}@example.com`);
     await page.getByLabel(/^Location/).fill("Dallas, TX");
-    await page.getByLabel(/Roles you are interested in/).fill("Backend engineer");
+    await page.getByLabel(/Positions you are interested in/).fill("Backend engineer");
     await page.getByLabel(/Main skills/).fill("Go, PostgreSQL, AWS");
     await page.getByLabel(/Work preference/).selectOption("remote");
-    await page.getByLabel(/^Engagement/).selectOption("either");
     await page.getByLabel(/LinkedIn, GitHub or portfolio/).fill("http://insecure.example.com");
     await humanPause(page);
-    await page.getByRole("button", { name: "Join the network" }).click();
-    await expect(page.getByRole("form", { name: "Join our talent network" }).getByRole("alert")).toContainText("privacy notice");
+    await page.getByRole("button", { name: "Send application" }).click();
+    await expect(page.getByRole("form", { name: "Careers application" }).getByRole("alert")).toContainText("privacy notice");
     await expect(page.getByLabel(/LinkedIn, GitHub or portfolio/)).toHaveAttribute("aria-invalid", "true");
 
     await page.getByLabel(/LinkedIn, GitHub or portfolio/).fill("https://github.com/example");
     await page.getByRole("checkbox", { name: /I have read the/ }).check();
-    await page.getByRole("button", { name: "Join the network" }).click();
-    await expect(page.getByRole("status")).toContainText("You are in our network.");
+    await page.getByRole("button", { name: "Send application" }).click();
+    await expect(page.getByRole("status")).toContainText("We have your application.");
   });
 });

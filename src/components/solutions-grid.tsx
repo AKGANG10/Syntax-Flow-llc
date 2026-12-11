@@ -35,7 +35,7 @@ export function SolutionsGrid({ items, tone = "light" }: { items: Solution[]; to
                 </div>
                 <p className={cx("t-label flex items-center gap-2", dark ? "text-ink-400" : "text-ink-500")}>
                   <PillarNode pillar={s.pillar} className="size-2.5" />
-                  {s.pillar === "both" ? "Technology + Talent" : s.pillar === "talent" ? "Talent" : "Technology"}
+                  {s.pillar === "both" ? "Technology + consulting" : s.pillar === "consulting" ? "Consulting" : "Technology"}
                 </p>
                 <h3 className={cx("t-h3 mt-2", dark ? "text-white" : "text-ink-950")}>{s.title}</h3>
                 <p className={cx("mt-2 flex-1 text-[0.95rem] leading-relaxed", dark ? "text-ink-300" : "text-ink-600")}>{s.summary}</p>

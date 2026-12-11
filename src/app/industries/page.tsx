@@ -7,7 +7,7 @@ import { industries } from "@/content/industries";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Technology and technical talent for financial services, healthcare, technology, retail, manufacturing, professional services, government and startups.",
+    "IT services and IT consulting for financial services, healthcare, technology, retail, manufacturing, professional services, government and startups.",
   alternates: { canonical: "/industries" },
 };
 
@@ -17,7 +17,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title="Different sectors. The same two needs."
-        lead="Every industry we serve needs reliable technology and people who can build and operate it. Here is where each side of our work applies."
+        lead="Every industry we serve needs reliable technology and a clear plan for it. Here is where each side of our work applies."
         motifSeed={43}
       />
 
@@ -25,10 +25,10 @@ export default function IndustriesPage() {
         <Container>
           <div className="mb-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-700">
             <span className="flex items-center gap-2.5">
-              <PillarNode pillar="technology" className="size-4" /> Technology we bring
+              <PillarNode pillar="technology" className="size-4" /> Technology we build
             </span>
             <span className="flex items-center gap-2.5">
-              <PillarNode pillar="talent" className="size-4" /> Talent we find
+              <PillarNode pillar="consulting" className="size-4" /> Consulting we provide
             </span>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
@@ -58,10 +58,10 @@ export default function IndustriesPage() {
                     </div>
                     <div>
                       <h3 className="t-label flex items-center gap-2 text-ink-700">
-                        <PillarNode pillar="talent" className="size-2.5" /> Talent
+                        <PillarNode pillar="consulting" className="size-2.5" /> Consulting
                       </h3>
                       <ul className="mt-3 space-y-2 text-[0.95rem] text-ink-800">
-                        {ind.talent.map((t) => (
+                        {ind.consulting.map((t) => (
                           <li key={t}>{t}</li>
                         ))}
                       </ul>
@@ -81,7 +81,7 @@ export default function IndustriesPage() {
         title="Talk to someone who understands your industry's constraints."
         actions={[
           { label: "Talk to an Expert", href: "/contact" },
-          { label: "Find Talent", href: "/contact?need=talent" },
+          { label: "Talk to a Consultant", href: "/contact?need=consulting" },
         ]}
       />
     </>

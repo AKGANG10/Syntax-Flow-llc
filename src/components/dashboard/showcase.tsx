@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { startTransition, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { ai, demoLabel, overview, pipelines, talent, transformation } from "@/content/demo-data";
+import { ai, demoLabel, overview, pipelines, security, transformation } from "@/content/demo-data";
 import { useMediaQuery, useScrollProgress } from "@/lib/motion";
 import { ArrowIcon, Container, Eyebrow } from "../ui";
 import { BarChart, Counter, LineChart, NetworkGraph, Panel, ProgressList, StatusBadge } from "./charts";
@@ -12,9 +12,9 @@ import { CommandCenter } from "./command-center";
  * "See the system in motion": entering the system.
  * Desktop with motion: the section pins; a 3D-tilted dashboard far away
  * turns to face the viewer while floating module cards clear, panels boot,
- * the camera zooms into Talent intelligence, Skill distribution and AI
- * matching, then returns to the full dashboard as everything resolves into
- * Technology + Talent + Transformation. The camera is one CSS 3D transform
+ * the camera zooms into Security findings, the severity chart and AI
+ * triage, then returns to the full dashboard as everything resolves into
+ * one view of technology, data, AI and security. The camera is one CSS 3D transform
  * written directly from scroll progress (no re-render per frame).
  * Phones: a vertical story of module cards. Reduced motion: the flat,
  * fully interactive dashboard.
@@ -27,20 +27,20 @@ const frames: Frame[] = [
   { p: 0, rx: 36, ry: -24, rz: 7, s: 0.6, lift: 0.14 },
   { p: 0.24, rx: 0, ry: 0, rz: 0, s: 1, lift: 0 },
   { p: 0.36, rx: 0, ry: 0, rz: 0, s: 1, lift: 0 },
-  { p: 0.48, rx: 0, ry: 0, rz: 0, s: 1.7, target: "talent", lift: 0 },
-  { p: 0.6, rx: 0, ry: 0, rz: 0, s: 2.2, target: "skills", lift: 0 },
-  { p: 0.72, rx: 0, ry: 0, rz: 0, s: 1.9, target: "matching", lift: 0 },
+  { p: 0.48, rx: 0, ry: 0, rz: 0, s: 1.7, target: "security", lift: 0 },
+  { p: 0.6, rx: 0, ry: 0, rz: 0, s: 2.2, target: "findings", lift: 0 },
+  { p: 0.72, rx: 0, ry: 0, rz: 0, s: 1.9, target: "triage", lift: 0 },
   { p: 0.86, rx: 0, ry: 0, rz: 0, s: 1, lift: 0 },
   { p: 1, rx: 0, ry: 0, rz: 0, s: 0.96, lift: 0 },
 ];
 
 const captions = [
-  { at: 0, title: "Entering the system", text: "Technology, data and people, moving as one." },
-  { at: 0.28, title: "Panels activate", text: "Health, AI activity, talent and systems come online." },
-  { at: 0.42, title: "Talent intelligence", text: "Who is available, and what they are great at." },
-  { at: 0.55, title: "Skill distribution", text: "Coverage across cloud, data, AI and engineering." },
-  { at: 0.67, title: "AI matching", text: "Shortlists suggested by AI, decided by recruiters." },
-  { at: 0.8, title: "Everything connects", text: "Technology + Talent + Transformation." },
+  { at: 0, title: "Entering the system", text: "Technology, data and AI, moving as one." },
+  { at: 0.28, title: "Panels activate", text: "Health, AI activity, security and systems come online." },
+  { at: 0.42, title: "Security findings", text: "What is exposed, and where." },
+  { at: 0.55, title: "Severity", text: "Critical and high findings come first." },
+  { at: 0.67, title: "AI triage", text: "Fixes suggested by AI, approved by engineers." },
+  { at: 0.8, title: "Everything connects", text: "Technology, data, AI and security in one view." },
 ];
 
 const ease = (k: number) => k * k * (3 - 2 * k);
@@ -93,16 +93,16 @@ function FloatingCards() {
         </Panel>
       </Float>
       <Float z={170} delay="-2.5s" className="right-[15%] bottom-[14%] w-72">
-        <Panel title="Talent network" className="!bg-ink-900/85 shadow-2xl backdrop-blur-md">
+        <Panel title="Service map" className="!bg-ink-900/85 shadow-2xl backdrop-blur-md">
           <NetworkGraph
-            label="Talent network (demo)"
+            label="Service map (demo)"
             height={86}
             nodes={[
-              { id: "a", label: "Cloud", x: 12, y: 9, kind: "talent" },
-              { id: "b", label: "Data", x: 38, y: 20, kind: "talent" },
-              { id: "c", label: "AI", x: 64, y: 8, kind: "talent" },
-              { id: "d", label: "QA", x: 88, y: 20, kind: "talent" },
-              { id: "e", label: "Team", x: 50, y: 4, kind: "core" },
+              { id: "a", label: "Cloud", x: 12, y: 9, kind: "ring" },
+              { id: "b", label: "Data", x: 38, y: 20, kind: "ring" },
+              { id: "c", label: "AI", x: 64, y: 8, kind: "ring" },
+              { id: "d", label: "Security", x: 88, y: 20, kind: "ring" },
+              { id: "e", label: "Platform", x: 50, y: 4, kind: "core" },
             ]}
             links={[
               ["a", "b"],
@@ -247,7 +247,7 @@ function Story() {
               <h2 id="system-title" className="t-h2 mt-3 text-white">
                 See the system in motion.
               </h2>
-              <p className="mt-3 text-ink-300">We turn complex systems, people, data and operations into intelligent experiences.</p>
+              <p className="mt-3 text-ink-300">We turn complex systems, data and operations into intelligent experiences.</p>
             </div>
             <div className="hidden w-80 shrink-0 text-right xl:block" aria-live="polite">
               <p className="t-label text-signal-300">
@@ -299,7 +299,7 @@ function MobileStory() {
         <h2 id="system-title-m" className="t-h2 mt-3 text-white">
           See the system in motion.
         </h2>
-        <p className="mt-3 text-ink-300">We turn complex systems, people, data and operations into intelligent experiences.</p>
+        <p className="mt-3 text-ink-300">We turn complex systems, data and operations into intelligent experiences.</p>
         <p className="mt-4 font-mono text-[0.65rem] tracking-[0.14em] text-signal-300 uppercase">{demoLabel}</p>
         <ol className="mt-10 space-y-4">
           <li className="reveal">
@@ -313,8 +313,8 @@ function MobileStory() {
             </Panel>
           </li>
           <li className="reveal">
-            <Panel title="Talent">
-              <BarChart data={talent.skills} unit="%" label="Skill distribution (demo)" height={110} />
+            <Panel title="Security">
+              <BarChart data={security.findings} label="Open findings by severity (demo)" height={110} />
             </Panel>
           </li>
           <li className="reveal">
@@ -360,7 +360,7 @@ function StaticBoard() {
         <h2 id="system-title-s" className="t-h2 mt-3 text-white">
           See the system in motion.
         </h2>
-        <p className="mt-3 max-w-xl text-ink-300">We turn complex systems, people, data and operations into intelligent experiences.</p>
+        <p className="mt-3 max-w-xl text-ink-300">We turn complex systems, data and operations into intelligent experiences.</p>
         <div className="mt-10">{near ? <CommandCenter /> : <BoardPlaceholder />}</div>
       </Container>
     </section>

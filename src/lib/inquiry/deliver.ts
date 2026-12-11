@@ -2,9 +2,6 @@ import "server-only";
 import {
   areaOptions,
   budgetOptions,
-  candidateEngagementOptions,
-  headcountOptions,
-  hiringEngagementOptions,
   labelFor,
   timelineOptions,
   workPreferenceOptions,
@@ -47,10 +44,9 @@ function mode(): "emailjs" | "log" | null {
 
 const kindLabel: Record<Inquiry["kind"], string> = {
   technology: "Technology inquiry",
-  talent: "Talent request",
-  both: "Technology + Talent inquiry",
+  consulting: "Consulting inquiry",
   transformation: "Transformation inquiry",
-  candidate: "Talent network sign-up",
+  candidate: "Careers application",
 };
 
 /** Plain-text summary used as the email body. */
@@ -74,22 +70,11 @@ export function summarize(inq: Inquiry, reference: string, submittedAt: string) 
         ["What they want to build", inq.project],
       );
       break;
-    case "talent":
-      rows.push(
-        ["Company", inq.company],
-        ["People needed", labelFor(headcountOptions, inq.headcount)],
-        ["Engagement", labelFor(hiringEngagementOptions, inq.engagement)],
-        ["Location", inq.location],
-        ["Timeline", labelFor(timelineOptions, inq.timeline)],
-        ["Roles / team", inq.roles],
-      );
-      break;
-    case "both":
+    case "consulting":
     case "transformation":
       rows.push(
         ["Company", inq.company],
         ["Areas", inq.areas.map((a) => labelFor(areaOptions, a)).join(", ")],
-        ["People needed", labelFor(headcountOptions, inq.headcount)],
         ["Timeline", labelFor(timelineOptions, inq.timeline)],
         ["Goal", inq.goal],
       );
@@ -97,10 +82,9 @@ export function summarize(inq: Inquiry, reference: string, submittedAt: string) 
     case "candidate":
       rows.push(
         ["Location", inq.location],
-        ["Preferred roles", inq.roles],
+        ["Positions of interest", inq.roles],
         ["Skills", inq.skills],
         ["Work preference", labelFor(workPreferenceOptions, inq.workPreference)],
-        ["Engagement", labelFor(candidateEngagementOptions, inq.engagement)],
         ["Profile / portfolio", inq.profileUrl],
         ["Message", inq.message],
         ["Privacy notice acknowledged", "Yes"],

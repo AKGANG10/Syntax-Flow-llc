@@ -1,15 +1,15 @@
 import { cx } from "./ui";
 
-export type Pillar = "technology" | "talent" | "both";
+export type Pillar = "technology" | "consulting" | "both";
 export type JourneyStep = { title: string; text: string; pillar: Pillar };
 
 const pillarLabel: Record<Pillar, string> = {
   technology: "Technology",
-  talent: "Talent",
-  both: "Technology + Talent",
+  consulting: "Consulting",
+  both: "Technology + consulting",
 };
 
-/** Node vocabulary from the logo: filled = systems, ring = people, ring around fill = both (the "o" in Flow). */
+/** Node vocabulary from the logo: filled = technology (IT services), ring = IT consulting, ring around fill = both (the "o" in Flow). */
 export function PillarNode({ pillar, className }: { pillar: Pillar; className?: string }) {
   return (
     <span
@@ -17,7 +17,7 @@ export function PillarNode({ pillar, className }: { pillar: Pillar; className?: 
       className={cx(
         "block rounded-full",
         pillar === "technology" && "bg-flow-500",
-        pillar === "talent" && "border-[2.5px] border-ink-800 bg-white",
+        pillar === "consulting" && "border-[2.5px] border-ink-800 bg-white",
         pillar === "both" && "border-[2.5px] border-ink-800 bg-flow-500",
         className,
       )}
@@ -28,7 +28,7 @@ export function PillarNode({ pillar, className }: { pillar: Pillar; className?: 
 export function JourneyLegend() {
   return (
     <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-700" aria-label="Legend">
-      {(["technology", "talent", "both"] as const).map((p) => (
+      {(["technology", "consulting", "both"] as const).map((p) => (
         <li key={p} className="flex items-center gap-2.5">
           <PillarNode pillar={p} className="size-4" />
           {pillarLabel[p]}

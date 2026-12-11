@@ -24,6 +24,27 @@ const files = (await readdir(inbox)).filter((f) => /\.(jpe?g|png|webp)$/i.test(f
 const outDir = path.join(root, "public/images");
 await mkdir(outDir, { recursive: true });
 
+// The owner-supplied illustrations print an old tagline that names talent, and
+// one shows a "Talent Solutions" panel. Each is cropped (left, top, width,
+// height as fractions of the original) so that text never reaches the site.
+const crops = {
+  "sf-gen-team": [0, 0.245, 1, 0.755],
+  "sf-gen-developers": [0, 0, 0.69, 1],
+  "sf-gen-cloud": [0, 0.385, 1, 0.615],
+  "sf-gen-banner": [0.458, 0.125, 0.542, 0.57],
+};
+
+async function load(file, id) {
+  const img = sharp(file).rotate();
+  const crop = crops[id];
+  if (!crop) return img;
+  const { width, height } = await sharp(file).rotate().metadata();
+  const [l, t, w, h] = crop;
+  const left = Math.round(l * width);
+  const top = Math.round(t * height);
+  return img.extract({ left, top, width: Math.min(Math.round(w * width), width - left), height: Math.min(Math.round(h * height), height - top) });
+}
+
 const blurFile = path.join(root, "src/content/media-blur.json");
 let blur = {};
 try {
@@ -38,13 +59,12 @@ for (const { key, id } of entries) {
     continue;
   }
   const input = path.join(inbox, file);
-  const img = sharp(input).rotate();
-  const meta = await img.metadata();
+  const img = await load(input, id);
   await img
-    .resize({ width: Math.min(2400, meta.width ?? 2400), withoutEnlargement: true })
+    .resize({ width: 2400, withoutEnlargement: true })
     .jpeg({ quality: 80, mozjpeg: true, progressive: true })
     .toFile(path.join(outDir, `${key}.jpg`));
-  const tiny = await sharp(input).rotate().resize(16).blur(1).jpeg({ quality: 50 }).toBuffer();
+  const tiny = await (await load(input, id)).resize(16).blur(1).jpeg({ quality: 50 }).toBuffer();
   blur[key] = `data:image/jpeg;base64,${tiny.toString("base64")}`;
   imported++;
   console.log(`  imported ${key.padEnd(11)} <- ${file}`);
